@@ -1,0 +1,42 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+
+# Blender backups
+*.blend1
+*.blend2
+
+# Python / caches
+__pycache__/
+*.pyc
+.cache/
+tools/tts-venv/
+*venv/
+
+# Build output (signed .wgt, signatures)
+build/
+*.wgt
+
+# Secrets: Tizen certificates, keys, tokens, env
+*.p12
+*.pfx
+*.pem
+*.key
+*.cer
+*.crt
+*.keystore
+*.jks
+.env
+.env.*
+*.tv_token
+.tv_token
+*token*.txt
+author-signature.xml
+signature*.xml
+.claude/settings.local.json
+
+# Rendered media (regenerable from Blender sources)
+design/**/*.png
+design/**/*.mp4
+design/**/*.wav
+assets-src/rigs/*.zip

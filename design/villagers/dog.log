@@ -1,0 +1,24 @@
+/Users/admin/work/TV Theme Project/tools/blender/dog.py:16: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new(name); m.use_nodes = True; b = m.node_tree.nodes['Principled BSDF']
+/Users/admin/work/TV Theme Project/tools/blender/dog.py:112: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True
+00:01.187  render           | Saved: '/Users/admin/work/TV Theme Project/design/villagers/dog/run/f_0001.png'
+00:01.558  render           | Saved: '/Users/admin/work/TV Theme Project/design/villagers/dog/run/f_0002.png'
+00:01.894  render           | Saved: '/Users/admin/work/TV Theme Project/design/villagers/dog/run/f_0003.png'
+00:02.250  render           | Saved: '/Users/admin/work/TV Theme Project/design/villagers/dog/run/f_0004.png'
+00:02.874  render           | Saved: '/Users/admin/work/TV Theme Project/design/villagers/dog/run/f_0005.png'
+00:03.267  render           | Saved: '/Users/admin/work/TV Theme Project/design/villagers/dog/run/f_0006.png'
+00:03.685  render           | Saved: '/Users/admin/work/TV Theme Project/design/villagers/dog/run/f_0007.png'
+00:04.026  render           | Saved: '/Users/admin/work/TV Theme Project/design/villagers/dog/run/f_0008.png'
+00:04.443  render           | Saved: '/Users/admin/work/TV Theme Project/design/villagers/dog/run/f_0009.png'
+00:04.764  render           | Saved: '/Users/admin/work/TV Theme Project/design/villagers/dog/run/f_0010.png'
+00:05.102  render           | Saved: '/Users/admin/work/TV Theme Project/design/villagers/dog/run/f_0011.png'
+00:05.426  render           | Saved: '/Users/admin/work/TV Theme Project/design/villagers/dog/run/f_0012.png'
+00:05.826  render           | Saved: '/Users/admin/work/TV Theme Project/design/villagers/dog/run/f_0013.png'
+00:06.299  render           | Saved: '/Users/admin/work/TV Theme Project/design/villagers/dog/run/f_0014.png'
+00:06.667  render           | Saved: '/Users/admin/work/TV Theme Project/design/villagers/dog/run/f_0015.png'
+00:07.011  render           | Saved: '/Users/admin/work/TV Theme Project/design/villagers/dog/run/f_0016.png'
+DOG DONE /Users/admin/work/TV Theme Project/design/villagers/dog/run
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:21)
+
+Blender quit

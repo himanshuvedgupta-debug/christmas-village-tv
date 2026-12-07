@@ -1,0 +1,447 @@
+<title>Christmas Express Look Book</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: one cinematic column — a TV-framed live player first, then the look, the scenes, the elf and the originality rules. Single committed night look. */
+:root{
+  --night:#0a0f18; --panel:#111a27; --line:#22324a;
+  --ink:#ece4d4; --muted:#9caabd; --amber:#f2b45c; --ember:#b8442f; --brass:#c9a25a; --pine:#2f6e4c;
+  --display:"Bodoni Moda",Didot,"Times New Roman",serif;
+  --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+html{background:var(--night)}
+body{background:var(--night);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
+.wrap{max-width:1120px;margin:0 auto;padding-block:40px 80px;display:flex;flex-direction:column;gap:64px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--brass)}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(40px,7vw,76px);line-height:1;margin:8px 0 12px;text-wrap:balance;letter-spacing:-.01em}
+h1 em{color:var(--amber);font-style:italic}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0 0 8px;text-wrap:balance}
+.lede{max-width:62ch;color:var(--muted);margin:0}
+section>p.lede{margin-bottom:24px}
+/* player */
+.bezel{background:#05070b;border:1px solid #1b2433;border-radius:14px;padding:clamp(6px,1.2vw,14px);box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 120px rgba(242,180,92,.06)}
+.tv{position:relative;width:100%;max-width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:6px;background:#000;container-type:inline-size;outline:none}
+.tv canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.tv:focus-visible{box-shadow:0 0 0 2px var(--amber)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:14px}
+.bar .name{flex:1;min-width:200px}
+.bar .name b{font-family:var(--display);font-weight:400;font-size:22px;display:block;line-height:1.2}
+.bar .name span{font-size:13px;color:var(--muted)}
+button,select{font:500 14px var(--body);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 14px;cursor:pointer}
+button:hover,select:hover{border-color:#3a5070}
+button:focus-visible,select:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+button[aria-pressed="true"]{border-color:var(--amber);color:var(--amber)}
+.hint{font-size:13px;color:var(--muted);margin:10px 0 0}
+kbd{font-family:var(--mono);font-size:12px;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:1px 6px;background:var(--panel)}
+/* board overlay */
+.board{position:absolute;left:50%;top:13%;transform:translateX(-50%);background:linear-gradient(#1d1510,#0d0907);border:.45cqw solid #6b5130;border-radius:.7cqw;padding:1.3cqw 1.5cqw 1.5cqw;box-shadow:0 0 7cqw rgba(255,170,80,.22),inset 0 0 2cqw rgba(0,0,0,.8);font-family:var(--mono)}
+.bhead{display:flex;justify-content:space-between;align-items:baseline;gap:2cqw;color:#e9d7ae;font-size:1.5cqw;letter-spacing:.2em;margin-bottom:.4cqw}
+.bhead b{font-family:var(--display);font-weight:600;font-size:2.3cqw;letter-spacing:.06em;color:#f6e7c4}
+.binfo{color:#d39b4c;font-size:1.25cqw;letter-spacing:.12em;margin-bottom:1cqw}
+.bcols{display:flex;gap:1.2cqw;color:#8d7a5a;font-size:1.05cqw;letter-spacing:.18em;padding-left:1.9cqw;margin-bottom:.4cqw}
+.row{display:flex;align-items:center;gap:1.2cqw;padding:.35cqw .4cqw;border-radius:.4cqw;border:.2cqw solid transparent;cursor:pointer}
+.row.on{border-color:#f2b45c;background:rgba(242,180,92,.08)}
+.lamp{width:.9cqw;height:.9cqw;border-radius:50%;background:#3a2a1a;flex:none}
+.row.on .lamp{background:#ffcf7a;box-shadow:0 0 1.2cqw #ffb347}
+.cells{display:flex;gap:.16cqw}
+.f{width:1.75cqw;height:2.6cqw;background:linear-gradient(#1a1a1a 50%,#101010 50%);color:#f2e6c8;font-weight:700;font-size:1.75cqw;line-height:2.6cqw;text-align:center;border-radius:.2cqw;position:relative}
+.f::after{content:"";position:absolute;left:0;right:0;top:50%;height:.12cqw;background:#000}
+.elfhome{position:absolute;right:4%;bottom:3%;height:44%;aspect-ratio:2/3}
+/* look */
+.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
+.sw{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
+.sw i{display:block;height:84px}
+.sw div{padding:10px 12px 12px;font-size:13px;color:var(--muted)}
+.sw div b{display:block;color:var(--ink);font-weight:600;font-size:14px}
+.sw code{font-family:var(--mono);font-size:12px;color:var(--brass)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:22px}
+.rule{border-top:1px solid var(--line);padding-top:12px}
+.rule b{font-family:var(--display);font-weight:400;font-size:21px;display:block;margin-bottom:4px}
+.rule p{margin:0;font-size:14px;color:var(--muted)}
+/* scenes */
+.scenes{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;text-align:left;padding:0;display:flex;flex-direction:column}
+.card:hover{border-color:#3a5070}
+.card canvas{width:100%;aspect-ratio:16/9;display:block;max-width:100%}
+.card .meta{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.card .meta b{font-family:var(--display);font-weight:400;font-size:20px}
+.card .meta span{font-size:14px;color:var(--muted)}
+.tag{align-self:flex-start;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:2px 9px;margin-top:6px}
+.tag.v{color:#9fc2ea;border-color:#2e4766}.tag.l{color:var(--amber);border-color:#5e4626}
+/* elf */
+.elfsheet{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;align-items:end}
+.pose{background:radial-gradient(ellipse at 50% 70%,#1a2536,#0d141f 70%);border:1px solid var(--line);border-radius:12px;padding:18px 10px 12px;text-align:center}
+.pose svg{width:100%;max-width:200px;height:auto;aspect-ratio:2/3}
+.pose b{display:block;font-family:var(--display);font-weight:400;font-size:19px}
+.pose span{font-size:13px;color:var(--muted)}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px 24px;margin-top:18px;font-size:14px;color:var(--muted)}
+.notes b{color:var(--ink);font-weight:600}
+/* originality */
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px}
+th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--brass);font-weight:500;background:var(--panel)}
+tr:last-child td{border-bottom:0}
+td:first-child{color:var(--muted)}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes wv{0%,100%{transform:rotate(-120deg)}50%{transform:rotate(-160deg)}}
+@keyframes sway{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+@keyframes lift{0%,100%{transform:rotate(-150deg)}50%{transform:rotate(-140deg)}}
+.elf .whole{animation:bob 2.6s ease-in-out infinite;transform-box:view-box}
+.elf .armR,.elf .armL{transform-box:view-box}
+.elf .armR{transform-origin:158px 208px}.elf .armL{transform-origin:82px 208px}
+.elf .lantern{transform-box:view-box;transform-origin:64px 276px;animation:sway 2.2s ease-in-out infinite}
+.elf.wave .armR{animation:wv .8s ease-in-out infinite}
+.elf.raise .armL{animation:lift 1.6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.elf .whole,.elf .lantern,.elf.wave .armR,.elf.raise .armL{animation:none}.elf.wave .armR{transform:rotate(-140deg)}.elf.raise .armL{transform:rotate(-145deg)}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Look development · draft 2</div>
+    <h1>Christmas <em>Express</em></h1>
+    <p class="lede">Six original scenes in a warm-lamplight-and-moonlight film style, sketched live in the browser. Arrow keys work like the TV remote: left and right change scene, and on the departure board up, down and Enter choose a ride.</p>
+  </header>
+
+  <section aria-label="Live scene player">
+    <div class="bezel">
+      <div class="tv" id="tv" tabindex="0" aria-label="Scene player. Use arrow keys.">
+        <canvas id="cv" width="1280" height="720"></canvas>
+        <div class="board" id="board" hidden>
+          <div class="bhead"><b>North Line</b><span>DEPARTURES</span><span class="cells" id="clock"></span></div>
+          <div class="binfo" id="binfo">-3°C LIGHT SNOW</div>
+          <div class="bcols"><span style="width:28cqw">DESTINATION</span><span style="width:3.6cqw">PL</span><span>STATUS</span></div>
+          <div id="rows"></div>
+        </div>
+        <div class="elfhome" id="elfhome" hidden></div>
+      </div>
+    </div>
+    <div class="bar">
+      <button id="prev" aria-label="Previous scene">← Prev</button>
+      <div class="name"><b id="sname">Christmas Eve</b><span id="ssub"></span></div>
+      <select id="trans" aria-label="Transition style">
+        <option value="iris">Iris to lamplight</option>
+        <option value="steam">Steam whiteout</option>
+        <option value="windows">Carriage windows rush past</option>
+      </select>
+      <button id="tour" aria-pressed="false">Auto tour</button>
+      <button id="next" aria-label="Next scene">Next →</button>
+    </div>
+    <p class="hint">This is a browser sketch. On the TV, scenes 2 to 4 become pre-rendered video with richer light, and scenes 1, 5 and 6 stay live so they can react to the remote.</p>
+  </section>
+
+  <section>
+    <div class="eyebrow">The look</div>
+    <h2>Warm inside, cold outside</h2>
+    <p class="lede">The references share one lighting idea: amber lamplight against blue moonlight, with steam and snow in the air. Six colours carry the whole film.</p>
+    <div class="swatches">
+      <div class="sw"><i style="background:#0f1b2c"></i><div><b>Midnight steel</b><code>#0F1B2C</code><br>Night sky and carriage bodies</div></div>
+      <div class="sw"><i style="background:#b9c9de"></i><div><b>Moonlight</b><code>#B9C9DE</code><br>Snow, steam and rim light</div></div>
+      <div class="sw"><i style="background:#f2b45c"></i><div><b>Window amber</b><code>#F2B45C</code><br>Every warm light source</div></div>
+      <div class="sw"><i style="background:#c9a25a"></i><div><b>Brass</b><code>#C9A25A</code><br>Fittings, board and badges</div></div>
+      <div class="sw"><i style="background:#b8442f"></i><div><b>Ember red</b><code>#B8442F</code><br>Scarves, trim and elf hats</div></div>
+      <div class="sw"><i style="background:#2f6e4c"></i><div><b>Pine</b><code>#2F6E4C</code><br>Pip's coat and the trees</div></div>
+    </div>
+    <div class="rules">
+      <div class="rule"><b>One hot light per shot</b><p>A door, a lantern, a headlight or a window row. Everything else stays dark and blue.</p></div>
+      <div class="rule"><b>The air is never empty</b><p>Steam, ground mist or snow in every scene, so light has something to catch.</p></div>
+      <div class="rule"><b>Silhouette in front</b><p>Dark shapes sit in the foreground with the light behind them, which gives depth on a TV without real 3D.</p></div>
+      <div class="rule"><b>Slow, heavy camera</b><p>Long holds, slow pushes and parallax drift. Speed comes only from the train itself.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">The journey</div>
+    <h2>Six scenes</h2>
+    <p class="lede">Select a scene to play it. The tag says how it will be made for the TV.</p>
+    <div class="scenes" id="scenes"></div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Character</div>
+    <h2>Pip, the lantern elf</h2>
+    <p class="lede">Pip is the guide. Pip works on the North Line, carries a lantern that lights the way between scenes, and reacts to every remote press.</p>
+    <div class="elfsheet">
+      <div class="pose"><div class="elf" data-elf></div><b>Idle</b><span>Breathing bob, lantern sways</span></div>
+      <div class="pose"><div class="elf wave" data-elf></div><b>Wave</b><span>Greets you on the home board</span></div>
+      <div class="pose"><div class="elf raise" data-elf></div><b>Lantern up</b><span>Plays before a scene change</span></div>
+    </div>
+    <div class="notes">
+      <div><b>Shape.</b> Round head, tall drooping hat and a flared coat, so Pip reads clearly at TV distance.</div>
+      <div><b>Colour.</b> Pine coat, ember scarf, brass buttons. The lantern is the warmest point in any frame.</div>
+      <div><b>Production.</b> Final Pip is rendered as short video clips with transparency, or a layered 2D rig if we need more reactions.</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Staying original</div>
+    <h2>Same feeling, our own film</h2>
+    <p class="lede">We take the lighting, palette and mood from the references. We don't copy the film's characters, lettering or signature moments.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>In the reference film</th><th>In Christmas Express</th></tr></thead>
+      <tbody>
+        <tr><td>Title lettering on the carriage sides</td><td>A brass North Line crest on each carriage</td></tr>
+        <tr><td>The conductor and the children</td><td>Pip the lantern elf. No human main characters.</td></tr>
+        <tr><td>Ticket punching, the cocoa song, the bell</td><td>The departure board, the lantern and carols in the music carriage</td></tr>
+        <tr><td>Sorting room with record players and signs</td><td>The departure hall, with a split-flap board as the main menu</td></tr>
+        <tr><td>Train on a frozen lake, mountain bridge</td><td>Our own frozen lake and moonlit ridge compositions</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+</div>
+
+<script>
+(()=>{
+const W=1280,H=720;
+let seed=11;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+const rr=(a,b)=>a+rnd()*(b-a), mr=(a,b)=>a+Math.random()*(b-a);
+const mk=(w=W,h=H)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
+function lin(c,x0,y0,x1,y1,st){const g=c.createLinearGradient(x0,y0,x1,y1);st.forEach(s=>g.addColorStop(s[0],s[1]));return g}
+function glow(c,x,y,r,rgb,a,sx=1,sy=1){if(r<=0)return;c.save();c.translate(x,y);c.scale(sx,sy);const g=c.createRadialGradient(0,0,0,0,0,r);g.addColorStop(0,`rgba(${rgb},${a})`);g.addColorStop(.35,`rgba(${rgb},${a*.4})`);g.addColorStop(1,`rgba(${rgb},0)`);c.globalCompositeOperation='lighter';c.fillStyle=g;c.beginPath();c.arc(0,0,r,0,7);c.fill();c.restore()}
+function blob(c,x,y,r,rgb,a){if(r<=0||a<=0)return;const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(${rgb},${a})`);g.addColorStop(1,`rgba(${rgb},0)`);c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r)}
+function stars(c,n,ymax,x0=0,x1=W){for(let i=0;i<n;i++){c.fillStyle=`rgba(220,230,255,${rr(.2,.8).toFixed(2)})`;c.beginPath();c.arc(rr(x0,x1),rr(0,ymax),rr(.4,1.5),0,7);c.fill()}}
+function range(c,base,amp,f,col,snow){const p1=rr(0,6),p2=rr(0,6),pts=[];for(let x=-10;x<=W+10;x+=6)pts.push([x,base-amp*(Math.abs(Math.sin(x*f+p1))*.7+Math.abs(Math.sin(x*f*2.3+p2))*.3)+rr(-2,2)]);
+  c.beginPath();c.moveTo(-10,H);pts.forEach(p=>c.lineTo(p[0],p[1]));c.lineTo(W+10,H);c.closePath();c.fillStyle=col;c.fill();
+  if(snow){c.save();c.clip();c.strokeStyle=snow;c.lineWidth=12;c.lineJoin='round';c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]+3):c.moveTo(p[0],p[1]+3));c.stroke();c.restore()}return pts}
+function carriage(c,x,y,w,h,lit=true,n,crest){
+  c.fillStyle='#0b121b';c.beginPath();c.roundRect(x-6,y-h*.12,w+12,h*.15,h*.07);c.fill();
+  c.fillStyle=lin(c,0,y-h*.18,0,y-h*.08,[[0,'#eef3fa'],[1,'#8fa1b8']]);c.beginPath();c.roundRect(x+4,y-h*.18,w-8,h*.09,h*.045);c.fill();
+  c.fillStyle=lin(c,0,y,0,y+h,[[0,'#1c2f47'],[.55,'#13233a'],[1,'#0a1420']]);c.fillRect(x,y,w,h);
+  c.fillStyle='#4a1d1c';c.fillRect(x,y,w,h*.07);c.fillRect(x,y+h*.5,w,h*.045);
+  n=n||Math.max(3,Math.round(w/(h*.55)));const gap=w/n;
+  for(let i=0;i<n;i++){const wx=x+i*gap+gap*.14,ww=gap*.72,wy=y+h*.13,wh=h*.31;
+    c.fillStyle='#2a1a10';c.fillRect(wx-h*.015,wy-h*.015,ww+h*.03,wh+h*.03);
+    c.fillStyle=lit?lin(c,0,wy,0,wy+wh,[[0,'#ffe6b4'],[.55,'#f4b860'],[1,'#cf7f2f']]):'#1a2330';c.fillRect(wx,wy,ww,wh);
+    c.fillStyle='rgba(70,35,12,.55)';c.fillRect(wx,wy+wh*.56,ww,Math.max(2,h*.012));
+    if(lit)glow(c,wx+ww/2,wy+wh/2,ww*.95,'255,185,105',.22)}
+  c.strokeStyle='rgba(130,160,200,.10)';c.lineWidth=1.5;for(let i=0;i<n;i++)c.strokeRect(x+i*gap+gap*.08,y+h*.6,gap*.84,h*.32);
+  c.fillStyle='rgba(150,170,200,.25)';for(let px=x+8;px<x+w;px+=h*.06){c.beginPath();c.arc(px,y+h*.555,Math.max(1,h*.007),0,7);c.fill()}
+  if(crest){const cx=x+w/2,cy=y+h*.76;c.strokeStyle='#b8913f';c.lineWidth=h*.012;c.beginPath();c.arc(cx,cy,h*.09,0,7);c.stroke();c.fillStyle='#c9a25a';c.font=`600 ${h*.07}px "Bodoni Moda",serif`;c.textAlign='center';c.textBaseline='middle';c.fillText('NL',cx,cy+1)}
+  c.fillStyle='#070b11';c.fillRect(x+w*.04,y+h,w*.92,h*.12);
+  for(const f of [.12,.22,.78,.88]){c.fillStyle='#05080c';c.beginPath();c.arc(x+w*f,y+h*1.1,h*.09,0,7);c.fill();c.strokeStyle='#2b3442';c.lineWidth=Math.max(1,h*.012);c.stroke()}}
+function loco(c,x,y,s,beam){c.save();c.translate(x,y);c.scale(s,s);
+  c.fillStyle=lin(c,0,-140,0,-48,[[0,'#2c3d55'],[.5,'#17253a'],[1,'#0b131f']]);c.beginPath();c.roundRect(80,-140,232,92,40);c.fill();
+  c.fillStyle='#8a6a32';[140,200,262].forEach(bx=>c.fillRect(bx,-140,6,92));
+  c.fillStyle='#121b28';c.beginPath();c.arc(200,-140,20,Math.PI,0);c.fill();
+  c.fillStyle='#0b121b';c.beginPath();c.moveTo(258,-138);c.lineTo(288,-138);c.lineTo(296,-190);c.lineTo(250,-190);c.closePath();c.fill();
+  c.fillStyle=lin(c,0,-175,0,-30,[[0,'#1d2f47'],[1,'#0a1420']]);c.fillRect(0,-175,96,145);
+  c.fillStyle='#0b121b';c.fillRect(-8,-186,112,14);
+  c.fillStyle=lin(c,0,-160,0,-120,[[0,'#ffe2a8'],[1,'#e39a45']]);c.fillRect(18,-160,56,40);
+  c.fillStyle='#4a1d1c';c.fillRect(0,-75,96,8);
+  c.fillStyle='#1a222e';c.beginPath();c.moveTo(310,-44);c.lineTo(350,0);c.lineTo(310,0);c.closePath();c.fill();
+  [[40,-28,28],[132,-34,34],[212,-34,34],[288,-24,22]].forEach(([wx,wy,r])=>{c.fillStyle='#05080c';c.beginPath();c.arc(wx,wy,r,0,7);c.fill();c.strokeStyle='#3a4252';c.lineWidth=3;c.stroke()});
+  c.fillStyle='#6b7280';c.fillRect(126,-38,92,6);
+  c.fillStyle='#fff1c8';c.fillRect(312,-130,14,22);c.restore();
+  const hx=x+326*s,hy=y-119*s;
+  if(beam){c.save();c.globalCompositeOperation='lighter';c.fillStyle=lin(c,hx,hy,hx+beam,hy,[[0,'rgba(255,236,190,.5)'],[1,'rgba(255,236,190,0)']]);c.beginPath();c.moveTo(hx,hy-5*s);c.lineTo(hx+beam,hy-beam*.26);c.lineTo(hx+beam,hy+beam*.2);c.lineTo(hx,hy+5*s);c.fill();c.restore()}
+  glow(c,hx,hy,70*s,'255,236,190',.9);return{sx:x+273*s,sy:y-192*s}}
+function train(c,x,y,s,cars,beam,lit=true){const ch=118*s,cw=330*s;for(let k=1;k<=cars;k++)carriage(c,x-k*(cw+12*s),y-ch-30*s,cw,ch,lit,5);return loco(c,x,y,s,beam)}
+const mkSnow=n=>Array.from({length:n},()=>({x:mr(0,W),y:mr(0,H),z:mr(.15,1),d:mr(0,6)}));
+function drawSnow(c,s,dt,t,k=1){for(const p of s){p.y+=(.3+p.z*1.5)*dt*.06*k;p.x+=Math.sin(t/1500+p.d)*.35*p.z;if(p.y>H+12){p.y=-12;p.x=mr(0,W)}
+  const big=p.z>.88,r=.6+p.z*p.z*3;c.fillStyle=`rgba(236,241,250,${big?.28:(.7*p.z+.15).toFixed(2)})`;c.beginPath();c.arc(p.x,p.y,big?r*2.4:r,0,7);c.fill()}}
+const mkFog=(n,y0,y1,r0,r1,rgb,a)=>Array.from({length:n},()=>({x:mr(-200,W+200),y:mr(y0,y1),r:mr(r0,r1),v:mr(.15,.5),a:mr(a*.5,a),rgb}));
+function drawFog(c,f,dt,dir=1){for(const b of f){b.x+=b.v*dir*dt*.06;if(b.x>W+b.r)b.x=-b.r;if(b.x<-b.r)b.x=W+b.r;blob(c,b.x,b.y,b.r,b.rgb,b.a)}}
+function steam(st,c,sx,sy,dt,drift,rgb='200,212,230',sc=1){if(Math.random()<.55)st.push({x:sx,y:sy,r:12*sc,vx:drift+mr(-.2,.2),vy:mr(-1.2,-.6)*sc,a:.5,l:0});
+  for(const q of st){q.x+=q.vx*dt*.06;q.y+=q.vy*dt*.06;q.vy*=.994;q.r+=.4*sc*dt*.06;q.l+=dt;q.a*=.991}
+  for(let i=st.length-1;i>=0;i--)if(st[i].a<.02)st.splice(i,1);for(const q of st)blob(c,q.x,q.y,q.r,rgb,q.a)}
+const vig=mk();{const c=vig.getContext('2d'),g=c.createRadialGradient(W/2,H/2,H*.35,W/2,H/2,H*.95);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.6)');c.fillStyle=g;c.fillRect(0,0,W,H)}
+
+/* ---------- scenes ---------- */
+const S=[];
+/* 1 Christmas Eve */
+S.push({name:'Christmas Eve',sub:'Scene 1 · A bedroom window, a light on the hill',tag:'l',card:'The call. Snow falls outside, and a headlight appears far away.',
+bake(c){const wx=430,wy=90,ww=420,wh=420;
+  c.fillStyle=lin(c,0,0,0,H,[[0,'#120a06'],[1,'#24150c']]);c.fillRect(0,0,W,H);
+  c.save();c.beginPath();c.rect(wx,wy,ww,wh);c.clip();c.fillStyle=lin(c,0,wy,0,wy+wh,[[0,'#050d1a'],[1,'#17304f']]);c.fillRect(wx,wy,ww,wh);stars(c,90,wy+wh*.6,wx,wx+ww);
+  c.fillStyle='#0c1a2d';c.beginPath();c.moveTo(wx,wy+wh);for(let x=wx;x<=wx+ww;x+=8)c.lineTo(x,wy+wh-70+Math.sin(x*.018)*14+Math.sin(x*.05)*5);c.lineTo(wx+ww,wy+wh);c.fill();
+  c.fillStyle='#8c9db6';c.beginPath();c.moveTo(wx,wy+wh);for(let x=wx;x<=wx+ww;x+=8)c.lineTo(x,wy+wh-24+Math.sin(x*.03)*6);c.lineTo(wx+ww,wy+wh);c.fill();
+  for(let i=0;i<9;i++)glow(c,rr(wx+20,wx+ww-20),wy+wh-rr(52,70),rr(5,9),'255,190,110',.9);
+  [[wx,wy],[wx+ww,wy],[wx,wy+wh],[wx+ww,wy+wh]].forEach(([x,y])=>blob(c,x,y,140,'225,235,250',.28));c.restore();
+  c.strokeStyle='#3a2314';c.lineWidth=28;c.strokeRect(wx,wy,ww,wh);c.strokeStyle='#2c1a0f';c.lineWidth=14;c.beginPath();c.moveTo(wx+ww/2,wy);c.lineTo(wx+ww/2,wy+wh);c.moveTo(wx,wy+wh*.52);c.lineTo(wx+ww,wy+wh*.52);c.stroke();
+  c.strokeStyle='rgba(120,80,45,.5)';c.lineWidth=2;c.strokeRect(wx-14,wy-14,ww+28,wh+28);
+  c.fillStyle=lin(c,0,wy+wh+12,0,wy+wh+40,[[0,'#5a3a22'],[1,'#2a170c']]);c.fillRect(wx-60,wy+wh+12,ww+120,28);
+  train(c,wx+150,wy+wh+12,.2,2,0);
+  const curtain=(x0,x1)=>{for(let x=x0;x<x1;x+=2){const k=.5+.5*Math.sin(x*.09),r=Math.round(52+k*58),g=Math.round(22+k*22),b=Math.round(18+k*16);c.fillStyle=`rgb(${r},${g},${b})`;const pinch=Math.abs(x-(x0+x1)/2)/((x1-x0)/2);c.fillRect(x,30,2,560+pinch*30)}};
+  curtain(250,450);curtain(830,1030);c.fillStyle='#8f2a22';c.fillRect(250,360,200,14);c.fillRect(830,360,200,14);
+  c.fillStyle='#160c07';c.fillRect(0,620,W,100);c.fillStyle='#2a170c';c.fillRect(0,616,W,6);
+  c.fillStyle=lin(c,0,560,0,660,[[0,'#d9c3a4'],[1,'#6e5a46']]);c.beginPath();c.ellipse(170,640,190,50,0,0,7);c.fill();
+  glow(c,140,560,460,'255,165,85',.32);glow(c,640,660,300,'120,150,210',.14,2.2,.35)},
+init(){return{snow:mkSnow(140)}},
+frame(c,t,dt,st){const wx=430,wy=90,ww=420,wh=420;c.save();c.beginPath();c.rect(wx,wy,ww,wh);c.clip();drawSnow(c,st.snow,dt,t,.6);
+  const ph=(t%12000)/12000;glow(c,wx+ww+60-ph*ww*.75,wy+wh-66,10+44*ph,'255,236,190',.75);c.restore();
+  glow(c,140,560,220,'255,160,80',.07+.03*Math.sin(t/260))}});
+/* 2 Platform */
+S.push({name:'All aboard',sub:'Scene 2 · The platform, door open, steam at your feet',tag:'v',card:'The train waits in the snow. Warm light spills from the open door.',
+bake(c){c.fillStyle=lin(c,0,0,0,H,[[0,'#04080f'],[.6,'#13223a'],[1,'#0a121e']]);c.fillRect(0,0,W,H);stars(c,40,90);
+  for(let i=0;i<5;i++)glow(c,rr(0,W),rr(40,100),rr(20,40),'255,190,120',.2);
+  carriage(c,-140,130,1560,320,true,6,true);
+  c.fillStyle=lin(c,0,150,0,440,[[0,'#ffe0a0'],[1,'#d98a3a']]);c.fillRect(612,150,92,292);c.strokeStyle='#2a1a10';c.lineWidth=8;c.strokeRect(612,150,92,292);
+  glow(c,658,300,200,'255,200,120',.55,1,1.6);
+  c.fillStyle='#161b24';c.fillRect(600,470,116,14);c.fillRect(592,500,132,14);
+  c.fillStyle=lin(c,0,486,0,H,[[0,'#2b3c55'],[1,'#0b131f']]);c.fillRect(0,486,W,H-486);
+  for(let i=0;i<6;i++){const cx=-140+i*260+130;glow(c,cx,560,170,'255,180,100',.16,1,.33)}
+  glow(c,658,580,300,'255,190,110',.5,1.25,.4)},
+init(){return{snow:mkSnow(170),fog:mkFog(26,470,720,120,280,'150,166,192',.26)}},
+frame(c,t,dt,st){c.save();c.globalCompositeOperation='lighter';c.fillStyle=lin(c,0,445,0,H,[[0,`rgba(255,200,120,${(.16+.03*Math.sin(t/400)).toFixed(3)})`],[1,'rgba(255,200,120,0)']]);c.beginPath();c.moveTo(612,445);c.lineTo(704,445);c.lineTo(860,H);c.lineTo(456,H);c.fill();c.restore();
+  c.strokeStyle='#121820';c.lineWidth=8;c.beginPath();c.moveTo(380,H);c.lineTo(380,360);c.lineTo(420,360);c.stroke();
+  c.fillStyle='#2a2116';c.fillRect(408,362,24,36);glow(c,420,382,90,'255,200,120',.7+.08*Math.sin(t/150));
+  drawFog(c,st.fog,dt);drawSnow(c,st.snow,dt,t)}});
+/* 3 Moonlit ridge */
+const track=x=>612-62*(x/W)+14*Math.sin(x*.005);
+S.push({name:'The moonlit ridge',sub:'Scene 3 · Climbing the pass under a giant moon',tag:'v',card:'The train hugs a snowy ledge. Its headlight cuts through the mist.',
+bake(c){c.fillStyle=lin(c,0,0,0,H,[[0,'#07101d'],[1,'#22395a']]);c.fillRect(0,0,W,H);stars(c,130,360);
+  glow(c,860,200,560,'170,195,232',.32);const mg=c.createRadialGradient(820,160,20,860,200,175);mg.addColorStop(0,'#f6f8fc');mg.addColorStop(1,'#aebdd3');c.fillStyle=mg;c.beginPath();c.arc(860,200,172,0,7);c.fill();
+  for(let i=0;i<14;i++){c.fillStyle='rgba(120,138,165,.22)';c.beginPath();c.arc(860+rr(-120,120),200+rr(-120,120),rr(8,30),0,7);c.fill()}
+  for(let i=0;i<16;i++)blob(c,rr(500,1280),rr(300,390),rr(80,160),'55,80,115',.55);
+  range(c,470,170,.006,'#2a4363','rgba(222,234,250,.6)');for(let i=0;i<10;i++)blob(c,rr(0,W),rr(440,500),rr(90,180),'120,145,180',.2);
+  range(c,545,120,.009,'#192c46','rgba(200,216,238,.35)');
+  c.fillStyle='#0b1524';c.beginPath();c.moveTo(0,H);for(let x=0;x<=W;x+=8)c.lineTo(x,track(x)+4);c.lineTo(W,H);c.fill();
+  c.strokeStyle='#c9d6e8';c.lineWidth=10;c.beginPath();for(let x=0;x<=W;x+=8)x?c.lineTo(x,track(x)+8):c.moveTo(x,track(x)+8);c.stroke();
+  c.strokeStyle='rgba(160,180,210,.15)';c.lineWidth=2;for(let i=0;i<60;i++){const x=rr(0,W),y=rr(track(x)+20,H);c.beginPath();c.moveTo(x,y);c.lineTo(x+rr(-30,30),y+rr(20,60));c.stroke()}},
+init(){return{snow:mkSnow(70),fog:mkFog(18,380,540,120,240,'125,150,188',.17),steam:[]}},
+frame(c,t,dt,st){const p=(t%17000)/17000,tx=-500+p*(W+700),ty=track(tx+170);drawFog(c,st.fog,dt,-1);
+  const s=train(c,tx,ty,.62,4,620);steam(st.steam,c,s.sx,s.sy,dt,-1.4,'196,210,232',1.4);drawSnow(c,st.snow,dt,t,.8)}});
+/* 4 Frozen lake */
+S.push({name:'The frozen lake',sub:'Scene 4 · Racing across black ice',tag:'v',card:'Lit windows reflect in the ice as the train streaks towards the far cliffs.',
+bake(c){c.fillStyle=lin(c,0,0,0,260,[[0,'#03060b'],[1,'#121d2c']]);c.fillRect(0,0,W,260);stars(c,60,180);
+  c.fillStyle=lin(c,0,190,0,280,[[0,'#5b6f8a'],[1,'#1a2535']]);c.beginPath();c.moveTo(0,280);for(let x=0;x<=W;x+=10)c.lineTo(x,232-Math.abs(Math.sin(x*.011))*28-Math.abs(Math.sin(x*.047))*10+rr(-3,3));c.lineTo(W,280);c.fill();
+  c.strokeStyle='rgba(220,232,248,.14)';c.lineWidth=1.5;for(let i=0;i<70;i++){const x=rr(0,W);c.beginPath();c.moveTo(x,rr(205,240));c.lineTo(x+rr(-4,4),278);c.stroke()}
+  c.fillStyle=lin(c,0,276,0,H,[[0,'#1f2c3e'],[1,'#060a12']]);c.fillRect(0,276,W,H-276);
+  for(let i=0;i<46;i++){const y=rr(285,700),k=(y-276)/444;glow(c,rr(0,W),y,40+k*160,'150,172,205',.05+k*.05,4,.18)}
+  for(let i=0;i<30;i++){const y=rr(282,520),k=(y-276)/244,sz=2+k*9;c.fillStyle='rgba(205,218,236,.75)';c.beginPath();c.ellipse(rr(0,W),y,sz*1.6,sz*.6,0,0,7);c.fill()}},
+init(){return{fog:mkFog(16,300,520,120,260,'140,160,190',.12),steam:[],spray:[]}},
+frame(c,t,dt,st){const p=(t%14000)/14000,tx=-300+p*(W+900),ty=470,s=.5;drawFog(c,st.fog,dt);
+  c.save();c.translate(0,2*ty);c.scale(1,-1);c.globalAlpha=.22;train(c,tx,ty,s,5,0);c.restore();
+  for(let k=0;k<5;k++)glow(c,tx-(k+.5)*171*s*2-40,ty+60,90,'255,170,80',.14,1.2,2.2);
+  glow(c,tx+460,ty+30,220,'255,230,190',.16,2.4,.35);
+  const sp=train(c,tx,ty,s,5,520);steam(st.steam,c,sp.sx,sp.sy,dt,-2.4,'190,204,226',1.5);steam(st.spray,c,tx+60,ty,dt,-3,'220,230,245',.7)}});
+/* 5 North Pole square */
+S.push({name:'North Pole square',sub:'Scene 5 · Arrival, with the elves out to meet you',tag:'l',card:'Workshops glow, the great tree twinkles and the elves gather in the square.',
+bake(c,st){c.fillStyle=lin(c,0,0,0,H,[[0,'#060e1c'],[1,'#1b2c47']]);c.fillRect(0,0,W,H);stars(c,70,200);
+  glow(c,300,120,300,'90,220,170',.1,4,.35);glow(c,900,90,260,'120,170,255',.08,4,.3);
+  let x=-20;while(x<W+20){const w=rr(120,200),top=rr(190,300),col=['#3a1d18','#2c1a1a','#35241c'][Math.floor(rr(0,3))];
+    c.fillStyle=lin(c,0,top,0,560,[[0,col],[1,'#100a08']]);c.fillRect(x,top,w,560-top);
+    c.fillStyle=lin(c,0,top-50,0,top+6,[[0,'#eef3fa'],[1,'#9aaac0']]);c.beginPath();c.moveTo(x-12,top+6);c.lineTo(x+w/2,top-46);c.lineTo(x+w+12,top+6);c.fill();
+    for(let wy=top+28;wy<520;wy+=48)for(let wx2=x+16;wx2<x+w-26;wx2+=36){if(rnd()<.72){c.fillStyle=lin(c,0,wy,0,wy+30,[[0,'#ffe2a8'],[1,'#e39a45']]);c.fillRect(wx2,wy,20,30);glow(c,wx2+10,wy+15,26,'255,180,100',.25)}else{c.fillStyle='#1a1410';c.fillRect(wx2,wy,20,30)}}
+    x+=w+rr(4,14)}
+  c.fillStyle=lin(c,0,80,0,560,[[0,'#3a2420'],[1,'#120b09']]);c.fillRect(580,80,120,480);c.fillStyle='#e9eef6';c.beginPath();c.moveTo(568,86);c.lineTo(640,20);c.lineTo(712,86);c.fill();
+  c.fillStyle='#f4e2b8';c.beginPath();c.arc(640,160,36,0,7);c.fill();glow(c,640,160,110,'255,210,140',.5);c.strokeStyle='#3a2a1a';c.lineWidth=4;c.beginPath();c.moveTo(640,160);c.lineTo(640,134);c.moveTo(640,160);c.lineTo(658,166);c.stroke();
+  carriage(c,-220,380,560,150,true,4,true);
+  const tiers=[[150,320,95],[250,420,135],[350,540,175]];tiers.forEach(([t0,b,hw])=>{c.fillStyle=lin(c,0,t0,0,b,[[0,'#1b5236'],[1,'#0a2215']]);c.beginPath();c.moveTo(980,t0);c.lineTo(980-hw,b);c.lineTo(980+hw,b);c.closePath();c.fill()});
+  c.fillStyle='#2a1a10';c.fillRect(968,540,24,30);glow(c,980,140,90,'255,215,120',.9);
+  c.fillStyle=lin(c,0,560,0,H,[[0,'#cfd8e6'],[1,'#6f7f98']]);c.fillRect(0,560,W,H-560);glow(c,700,640,520,'255,175,95',.22,1.5,.35);
+  st.lights=Array.from({length:70},()=>{const y=rr(165,535),hw=(y-140)/400*175;return{x:980+rr(-1,1)*hw*.85,y,c:['255,90,80','255,210,110','120,200,255','150,255,160'][Math.floor(rr(0,4))],ph:rr(0,6)}});
+  st.elves=Array.from({length:34},()=>({x:mr(0,W),y:mr(575,705),v:mr(.15,.45)*(Math.random()<.5?-1:1),ph:mr(0,6),hat:Math.random()<.5?'#a3261f':'#2f6e4c'})).sort((a,b)=>a.y-b.y)},
+init(st){return{snow:mkSnow(120),lights:st.lights,elves:st.elves}},
+frame(c,t,dt,st){for(const L of st.lights){const a=.55+.45*Math.sin(t/420+L.ph);c.fillStyle=`rgba(${L.c},${a.toFixed(2)})`;c.beginPath();c.arc(L.x,L.y,3.2,0,7);c.fill();glow(c,L.x,L.y,14,L.c,.35*a)}
+  for(const e of st.elves){e.x+=e.v*dt*.06;e.ph+=dt*.012*Math.abs(e.v)*2;if(e.x>W+20)e.x=-20;if(e.x<-20)e.x=W+20;elf(c,e.x,e.y,.6+(e.y-575)/130*.7,e.ph,e.hat,e.v)}
+  drawSnow(c,st.snow,dt,t)}});
+function elf(c,x,y,s,ph,hat,dir){const b=Math.abs(Math.sin(ph))*3*s,sw=Math.sin(ph)*6*s;c.lineCap='round';c.strokeStyle='#1d3f2b';c.lineWidth=4*s;
+  c.beginPath();c.moveTo(x-4*s,y-18*s-b);c.lineTo(x-4*s+sw,y);c.moveTo(x+4*s,y-18*s-b);c.lineTo(x+4*s-sw,y);c.stroke();
+  c.fillStyle='#8f231e';c.beginPath();c.roundRect(x-9*s,y-40*s-b,18*s,24*s,5*s);c.fill();c.fillStyle='#e9dcc0';c.fillRect(x-9*s,y-19*s-b,18*s,3*s);
+  c.fillStyle='#e2b08a';c.beginPath();c.arc(x,y-46*s-b,7*s,0,7);c.fill();
+  c.fillStyle=hat;c.beginPath();c.moveTo(x-8*s,y-50*s-b);c.lineTo(x+8*s,y-50*s-b);c.lineTo(x+(dir>0?-12:12)*s,y-68*s-b);c.closePath();c.fill();c.fillStyle='#efe6d6';c.fillRect(x-8*s,y-53*s-b,16*s,4*s)}
+/* 6 Departure hall */
+S.push({name:'The departure hall',sub:'Scene 6 · Home. Choose your ride on the board',tag:'l',card:'The main menu: a split-flap departure board in a lamplit station hall.',home:true,
+bake(c){c.fillStyle=lin(c,0,0,0,H,[[0,'#160d08'],[1,'#0b0604']]);c.fillRect(0,0,W,H);
+  [[60,300],[490,300],[920,300]].forEach(([x,w])=>{c.save();c.beginPath();c.moveTo(x,470);c.lineTo(x,180);c.arc(x+w/2,180,w/2,Math.PI,0);c.lineTo(x+w,470);c.closePath();c.fillStyle=lin(c,0,40,0,470,[[0,'#08121f'],[1,'#1d3552']]);c.fill();c.clip();stars(c,30,300,x,x+w);c.restore();
+    c.strokeStyle='#3a2716';c.lineWidth=12;c.beginPath();c.moveTo(x,470);c.lineTo(x,180);c.arc(x+w/2,180,w/2,Math.PI,0);c.lineTo(x+w,470);c.closePath();c.stroke();
+    c.lineWidth=6;c.beginPath();c.moveTo(x+w/2,40);c.lineTo(x+w/2,470);c.moveTo(x,320);c.lineTo(x+w,320);c.stroke()});
+  c.fillStyle=lin(c,0,470,0,560,[[0,'#2a190e'],[1,'#1a0f08']]);c.fillRect(0,470,W,90);
+  c.fillStyle=lin(c,0,560,0,H,[[0,'#2b170c'],[1,'#0e0704']]);c.fillRect(0,560,W,H-560);
+  for(let x=0;x<W;x+=40){c.fillStyle='#ffcf7a';c.beginPath();c.arc(x+20,24+Math.sin(x*.02)*6,3,0,7);c.fill();glow(c,x+20,24+Math.sin(x*.02)*6,16,'255,190,110',.5)}
+  for(const lx of [200,640,1080]){c.strokeStyle='#120a05';c.lineWidth=3;c.beginPath();c.moveTo(lx,0);c.lineTo(lx,70);c.stroke();c.fillStyle='#2b1d10';c.beginPath();c.moveTo(lx-30,96);c.lineTo(lx-12,70);c.lineTo(lx+12,70);c.lineTo(lx+30,96);c.fill();glow(c,lx,110,260,'255,180,95',.4)}
+  glow(c,640,640,500,'255,170,90',.12,1.6,.3)},
+init(){return{snow:mkSnow(160),motes:Array.from({length:40},()=>({x:mr(0,W),y:mr(100,600),v:mr(.05,.2),ph:mr(0,6)}))}},
+frame(c,t,dt,st){c.save();c.beginPath();for(const [x,w] of [[60,300],[490,300],[920,300]]){c.moveTo(x,470);c.lineTo(x,180);c.arc(x+w/2,180,w/2,Math.PI,0);c.lineTo(x+w,470);c.closePath()}c.clip();drawSnow(c,st.snow,dt,t,.6);c.restore();
+  for(const lx of [200,640,1080])glow(c,lx,110,120,'255,190,110',.08+.03*Math.sin(t/300+lx));
+  for(const m of st.motes){m.y-=m.v*dt*.06;m.x+=Math.sin(t/2000+m.ph)*.2;if(m.y<80)m.y=600;c.fillStyle=`rgba(255,210,150,${(.25+.2*Math.sin(t/700+m.ph)).toFixed(2)})`;c.beginPath();c.arc(m.x,m.y,1.4,0,7);c.fill()}}});
+
+/* ---------- bake ---------- */
+const baked=S.map(s=>{const cv=mk(),st={};s.bake(cv.getContext('2d'),st);s.state=s.init(st);return cv});
+
+/* ---------- player ---------- */
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d'),tv=document.getElementById('tv');
+const board=document.getElementById('board'),elfhome=document.getElementById('elfhome');
+let cur=0,tr=null,last=performance.now(),tourT=null;
+function setScene(n){cur=n;const s=S[n];document.getElementById('sname').textContent=s.name;document.getElementById('ssub').textContent=s.sub;board.hidden=!s.home;elfhome.hidden=!s.home;if(s.home)flipAll()}
+function go(n){if(tr)return;n=(n+S.length)%S.length;const kind=document.getElementById('trans').value;const d={iris:1800,steam:2000,windows:1700}[kind];
+  tr={to:n,kind,t0:performance.now(),d,sw:false,blobs:Array.from({length:44},()=>({x:mr(-100,W+100),y:mr(-100,H+100),r:mr(200,380),rgb:Math.random()<.5?'225,232,242':'200,212,228'}))}}
+const ease=p=>p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
+function overlay(p){if(tr.kind==='iris'){const e=p<.5?1-p*2:(p-.5)*2,R=Math.hypot(W,H)/2*ease(e);ctx.save();ctx.beginPath();ctx.rect(0,0,W,H);ctx.arc(W/2,H/2,Math.max(R,.1),0,7,true);ctx.fillStyle='#000';ctx.fill('evenodd');ctx.restore();
+    if(R>2){ctx.save();ctx.globalCompositeOperation='lighter';ctx.strokeStyle='rgba(242,160,80,.45)';ctx.lineWidth=26;ctx.beginPath();ctx.arc(W/2,H/2,R,0,7);ctx.stroke();ctx.strokeStyle='rgba(255,200,130,.35)';ctx.lineWidth=6;ctx.stroke();ctx.restore()}}
+  else if(tr.kind==='steam'){const s=Math.sin(Math.PI*p);for(const b of tr.blobs)blob(ctx,b.x,b.y-p*80,b.r*(.4+.8*s),b.rgb,s);const f=Math.max(0,(s-.7)/.3);if(f>0){ctx.fillStyle=`rgba(214,222,234,${f})`;ctx.fillRect(0,0,W,H)}}
+  else{const ch=H*1.25,cw=ch*2.4,n=6,tot=n*(cw+24),x0=W+(-tot-W)*ease(p);for(let k=0;k<n;k++)carriage(ctx,x0+k*(cw+24),-H*.12,cw,ch,true,4);}}
+function frame(now){const dt=Math.min(50,now-last);last=now;let p=0;
+  if(tr){p=(now-tr.t0)/tr.d;if(p>=.5&&!tr.sw){tr.sw=true;setScene(tr.to)}if(p>=1){tr=null}}
+  ctx.globalCompositeOperation='source-over';ctx.drawImage(baked[cur],0,0);S[cur].frame(ctx,now,dt,S[cur].state);ctx.drawImage(vig,0,0);
+  if(tr)overlay(Math.min(p,1));requestAnimationFrame(frame)}
+
+/* ---------- departure board ---------- */
+const ROWS=[['RIDE THE EXPRESS','1','BOARDING'],['ELF WORKSHOP','2','OPEN'],['CAROL CARRIAGE','3','ON TIME'],['SETTINGS','4','']];
+const CH='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:- ';let fi=0;
+const rowsEl=document.getElementById('rows');
+function cells(len){const s=document.createElement('span');s.className='cells';for(let i=0;i<len;i++){const f=document.createElement('span');f.className='f';s.appendChild(f)}return s}
+function flip(group,text){const fs=group.children;text=text.padEnd(fs.length,' ');[...fs].forEach((f,i)=>{let n=4+i%5+Math.floor(Math.random()*5);const id=setInterval(()=>{if(--n<=0){f.textContent=text[i];clearInterval(id)}else f.textContent=CH[Math.floor(Math.random()*CH.length)]},45)})}
+ROWS.forEach((r,i)=>{const row=document.createElement('div');row.className='row'+(i?'':' on');row.innerHTML='<span class="lamp"></span>';
+  const a=cells(16),b=cells(2),c=cells(8);row.append(a,b,c);row.g=[a,b,c];row.onclick=()=>act(i);rowsEl.appendChild(row)});
+const clock=document.getElementById('clock');for(let i=0;i<5;i++){const f=document.createElement('span');f.className='f';clock.appendChild(f)}
+const days=(()=>{const n=new Date();let x=new Date(n.getFullYear(),11,25);if(n>x)x.setFullYear(x.getFullYear()+1);return Math.ceil((x-n)/864e5)})();
+document.getElementById('binfo').textContent=`-3°C LIGHT SNOW · ${days} DAYS TO CHRISTMAS`;
+const hhmm=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+function flipAll(){[...rowsEl.children].forEach((row,i)=>row.g.forEach((g,j)=>flip(g,ROWS[i][j])));flip(clock,hhmm())}
+setInterval(()=>{if(!board.hidden)flip(clock,hhmm())},30000);
+function focusRow(i){fi=(i+ROWS.length)%ROWS.length;[...rowsEl.children].forEach((r,j)=>r.classList.toggle('on',j===fi))}
+function act(i){focusRow(i);const row=rowsEl.children[i];if(i===0){flip(row.g[2],'DEPARTS');setTimeout(()=>go(0),500)}else flip(row.g[2],i===3?'SOON':'LATER')}
+
+/* ---------- elf svg ---------- */
+const ELF=`<svg viewBox="0 0 240 360" aria-hidden="true"><defs>
+<radialGradient id="eSkin" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#f8d9bb"/><stop offset="1" stop-color="#c98a64"/></radialGradient>
+<linearGradient id="eCoat" x1="0" x2="1"><stop offset="0" stop-color="#3a7f59"/><stop offset=".55" stop-color="#22573b"/><stop offset="1" stop-color="#123323"/></linearGradient>
+<linearGradient id="eRed" x1="0" x2="1"><stop offset="0" stop-color="#cf4434"/><stop offset="1" stop-color="#7e1f1b"/></linearGradient>
+<linearGradient id="eBrass" x1="0" x2="1"><stop offset="0" stop-color="#f3d488"/><stop offset="1" stop-color="#8a6526"/></linearGradient>
+<radialGradient id="eLamp"><stop offset="0" stop-color="#fff2c4"/><stop offset=".3" stop-color="#ffc56b" stop-opacity=".55"/><stop offset="1" stop-color="#ff9a3c" stop-opacity="0"/></radialGradient></defs>
+<ellipse cx="120" cy="346" rx="70" ry="8" fill="#000" opacity=".35"/>
+<g class="whole">
+<rect x="96" y="292" width="18" height="40" fill="#e9dcc0"/><rect x="126" y="292" width="18" height="40" fill="#e9dcc0"/>
+<g fill="#b8442f"><rect x="96" y="300" width="18" height="6"/><rect x="96" y="314" width="18" height="6"/><rect x="126" y="300" width="18" height="6"/><rect x="126" y="314" width="18" height="6"/></g>
+<path d="M84 340 Q80 326 100 326 L116 326 L116 342 Z" fill="#5a3420"/><circle cx="84" cy="333" r="5" fill="#5a3420"/>
+<path d="M156 340 Q160 326 140 326 L124 326 L124 342 Z" fill="#5a3420"/><circle cx="156" cy="333" r="5" fill="#5a3420"/>
+<path d="M78 196 Q120 184 162 196 L184 296 Q120 312 56 296 Z" fill="url(#eCoat)"/>
+<path d="M56 294 Q120 312 184 294 L186 304 Q120 322 54 304 Z" fill="#efe6d6"/>
+<rect x="66" y="246" width="108" height="11" fill="#2a1a10"/><rect x="111" y="243" width="18" height="17" rx="2" fill="none" stroke="url(#eBrass)" stroke-width="4"/>
+<circle cx="120" cy="222" r="4.5" fill="url(#eBrass)"/><circle cx="120" cy="272" r="4.5" fill="url(#eBrass)"/>
+<g class="armL"><path d="M84 208 Q66 238 64 266" stroke="url(#eCoat)" stroke-width="19" fill="none" stroke-linecap="round"/><circle cx="64" cy="272" r="10" fill="url(#eSkin)"/>
+<g class="lantern"><circle cx="64" cy="302" r="62" fill="url(#eLamp)"/><path d="M54 282 Q64 268 74 282" fill="none" stroke="#3a2a1a" stroke-width="3"/><rect x="50" y="282" width="28" height="6" rx="2" fill="url(#eBrass)"/><rect x="52" y="288" width="24" height="28" rx="3" fill="#ffd88a"/><path d="M52 288 v28 M76 288 v28 M64 288 v28" stroke="#6b4a1e" stroke-width="2"/><rect x="48" y="315" width="32" height="6" rx="2" fill="url(#eBrass)"/></g></g>
+<g class="armR"><path d="M156 208 Q174 238 176 266" stroke="url(#eCoat)" stroke-width="19" fill="none" stroke-linecap="round"/><circle cx="176" cy="272" r="10" fill="url(#eSkin)"/></g>
+<rect x="86" y="182" width="68" height="20" rx="10" fill="url(#eRed)"/><rect x="134" y="192" width="16" height="50" rx="6" fill="url(#eRed)"/><g fill="#efe6d6"><rect x="134" y="212" width="16" height="4"/><rect x="134" y="226" width="16" height="4"/></g>
+<polygon points="78,138 38,112 80,160" fill="url(#eSkin)"/><polygon points="162,138 202,112 160,160" fill="url(#eSkin)"/>
+<ellipse cx="120" cy="144" rx="46" ry="44" fill="url(#eSkin)"/>
+<path d="M78 120 Q86 128 92 118 Q100 128 108 118" fill="#7a4a2a"/>
+<ellipse cx="104" cy="144" rx="6" ry="7.5" fill="#24170f"/><ellipse cx="136" cy="144" rx="6" ry="7.5" fill="#24170f"/><circle cx="106" cy="141" r="2.2" fill="#fff"/><circle cx="138" cy="141" r="2.2" fill="#fff"/>
+<path d="M96 130 q8 -5 16 0 M128 130 q8 -5 16 0" stroke="#6b3f22" stroke-width="3" fill="none" stroke-linecap="round"/>
+<circle cx="120" cy="156" r="6" fill="#e59a78"/><circle cx="92" cy="162" r="8" fill="#e8807a" opacity=".45"/><circle cx="148" cy="162" r="8" fill="#e8807a" opacity=".45"/>
+<path d="M106 170 Q120 182 134 170" stroke="#7a3b2e" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<path d="M72 114 Q96 22 196 44 Q210 48 206 58 Q160 56 172 114 Z" fill="url(#eCoat)"/><circle cx="206" cy="56" r="13" fill="#efe6d6"/>
+<rect x="66" y="104" width="108" height="22" rx="11" fill="#efe6d6"/><circle cx="120" cy="115" r="6.5" fill="url(#eBrass)"/>
+</g></svg>`;
+document.querySelectorAll('[data-elf]').forEach(e=>e.innerHTML=ELF);elfhome.innerHTML=`<div class="elf wave" style="width:100%;height:100%">${ELF}</div>`;elfhome.querySelector('svg').style.cssText='width:100%;height:100%';
+
+/* ---------- scene cards ---------- */
+const sc=document.getElementById('scenes');
+S.forEach((s,i)=>{const b=document.createElement('button');b.className='card';b.type='button';const t=mk(480,270);const c2=t.getContext('2d');c2.drawImage(baked[i],0,0,480,270);c2.drawImage(vig,0,0,480,270);
+  b.innerHTML=`<div class="meta"><b>${i+1}. ${s.name}</b><span>${s.card}</span><span class="tag ${s.tag}">${s.tag==='v'?'Pre-rendered video':'Live 2.5D layers'}</span></div>`;b.prepend(t);
+  b.onclick=()=>{tv.scrollIntoView({behavior:'smooth',block:'center'});tv.focus({preventScroll:true});if(i!==cur)go(i)};sc.appendChild(b)});
+
+/* ---------- controls ---------- */
+document.getElementById('prev').onclick=()=>go(cur-1);document.getElementById('next').onclick=()=>go(cur+1);
+const tourBtn=document.getElementById('tour');tourBtn.onclick=()=>{if(tourT){clearInterval(tourT);tourT=null;tourBtn.setAttribute('aria-pressed','false')}else{tourT=setInterval(()=>go(cur+1),9000);tourBtn.setAttribute('aria-pressed','true')}};
+tv.addEventListener('keydown',e=>{const k=e.key;if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Enter'].includes(k))return;e.preventDefault();
+  if(k==='ArrowLeft')go(cur-1);else if(k==='ArrowRight')go(cur+1);else if(S[cur].home){if(k==='ArrowUp')focusRow(fi-1);else if(k==='ArrowDown')focusRow(fi+1);else act(fi)}else if(k==='Enter')go(cur+1)});
+setScene(0);requestAnimationFrame(frame);
+})();
+</script>

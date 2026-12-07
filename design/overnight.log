@@ -1,0 +1,40 @@
+01:47:25 start
+01:47:25 1/8 villager walk cycles (natural arms, steady prop hand)
+RENDERED ANIM /Users/admin/work/TV Theme Project/design/villagers/grandpa/walk
+RENDERED ANIM /Users/admin/work/TV Theme Project/design/villagers/baker/walk
+RENDERED ANIM /Users/admin/work/TV Theme Project/design/villagers/kid/walk
+RENDERED ANIM /Users/admin/work/TV Theme Project/design/villagers/singer/walk
+RENDERED ANIM /Users/admin/work/TV Theme Project/design/villagers/postman/walk
+RENDERED ANIM /Users/admin/work/TV Theme Project/design/villagers/granny/walk
+01:57:32 2/8 street view 1 loop (eye-level camera, 288 frames)
+VILLAGE DONE /Users/admin/work/TV Theme Project/design/street/anim1
+02:24:26 3/8 composite villagers view 1
+granny lane 0 height px 130 speed px/s 82 crossing s 16.8
+postman lane 0 height px 145 speed px/s 92 crossing s 19.2
+grandpa lane 1 height px 176 speed px/s 111 crossing s 17.0
+kid lane 1 height px 119 speed px/s 75 crossing s 18.2
+singer lane 2 height px 223 speed px/s 140 crossing s 10.5
+baker lane 2 height px 223 speed px/s 140 crossing s 10.2
+WROTE /Users/admin/work/TV Theme Project/tv-test/assets/street1.mp4
+02:24:47 4/8 street view 2 loop (eye-level camera, 288 frames)
+VILLAGE DONE /Users/admin/work/TV Theme Project/design/street2/anim
+02:35:48 5/8 composite villagers view 2
+postman lane 0 height px 145 speed px/s 92 crossing s 19.2
+granny lane 0 height px 130 speed px/s 82 crossing s 16.8
+kid lane 1 height px 119 speed px/s 75 crossing s 18.2
+singer lane 1 height px 176 speed px/s 111 crossing s 17.9
+baker lane 2 height px 223 speed px/s 140 crossing s 10.2
+grandpa lane 2 height px 223 speed px/s 140 crossing s 10.6
+WROTE /Users/admin/work/TV Theme Project/tv-test/assets/street2.mp4
+02:36:08 6/8 app data (screen anchors, fallback stills)
+anchors 1 [[1350.6, 121.9], [1623.0, 186.9]]
+anchors 2 None
+02:37:27 DEPLOY FAILED R2+R3 (two street views, realistic villagers)
+02:37:27 7/8 Pip R4 moves: skid stop + ask gesture
+RENDERED ANIM /Users/admin/work/TV Theme Project/design/pip-anim/skid
+02:39:25 sheet skid (18 frames)
+RENDERED ANIM /Users/admin/work/TV Theme Project/design/pip-anim/ask
+02:44:26 sheet ask (48 frames)
+02:44:26 8/8 deploy R4
+02:45:10 DEPLOY FAILED R4 (Pip entrance, skid stop, ask gesture)
+02:45:10 ALL DONE

@@ -1,0 +1,11 @@
+/Users/admin/work/TV Theme Project/tools/blender/fur_portrait.py:15: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new(name); m.use_nodes = True; b = m.node_tree.nodes['Principled BSDF']
+/Users/admin/work/TV Theme Project/tools/blender/fur_portrait.py:27: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear()
+/Users/admin/work/TV Theme Project/tools/blender/fur_portrait.py:158: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True
+00:56.085  render           | Saved: '/Users/admin/work/TV Theme Project/design/fur/yuki.png'
+FUR DONE /Users/admin/work/TV Theme Project/design/fur/yuki.png
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:21)
+
+Blender quit

@@ -1,0 +1,19 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face { font-family: 'InterV'; src: url(fonts/Inter.woff2) format('woff2'); font-weight: 100 900; }
+body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#000 url(assets/cinema/hall.jpg) 0 0/1920px 1080px;font-family:InterV,sans-serif}
+.board{position:absolute;left:524px;top:238px;width:871px;height:158px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.board .l1{font:700 30px InterV;letter-spacing:10px;color:#fff;opacity:.92}
+.board .l2{font:800 54px InterV;letter-spacing:8px;color:#fff;text-shadow:0 0 12px rgba(255,255,255,.35)}
+.board .l3{font:600 24px InterV;letter-spacing:6px;color:#ffd79a}
+.card{position:absolute;width:189px;height:283px;background-size:cover;transition:transform .3s}
+.card.f{transform:scale(1.32);z-index:2;box-shadow:0 0 0 3px #ffd27a,0 0 40px 10px rgba(255,200,110,.55)}
+.pl{position:absolute;width:103px;height:19px;font:600 11px InterV;letter-spacing:2px;color:#2a1505;display:flex;align-items:center;justify-content:center}
+.hint{position:absolute;left:0;right:0;top:1010px;text-align:center;font:500 22px InterV;color:#ffe2b0;letter-spacing:2px;text-shadow:0 2px 6px #000}
+</style></head><body>
+<div class="board"><div class="l1">TONIGHT · 8 PM</div><div class="l2">THE POLAR EXPRESS</div><div class="l3">ON PRIME VIDEO</div></div>
+<div class="card" style="left:588px;top:465px;background-image:url(assets/cinema/klaus.png)"></div>
+<div class="card f" style="left:866px;top:465px;background-image:url(assets/cinema/polar.png)"></div>
+<div class="card" style="left:1143px;top:465px;background-image:url(assets/cinema/homealone.png)"></div>
+<div class="pl" style="left:631px;top:745px">ALSO SHOWING</div><div class="pl" style="left:909px;top:745px">TONIGHT</div><div class="pl" style="left:1186px;top:745px">FAMILY PICK</div>
+<div class="hint">← → choose a film · OK to watch · Back to the street</div>
+</body></html>

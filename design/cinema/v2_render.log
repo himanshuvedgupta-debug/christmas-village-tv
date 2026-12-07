@@ -1,0 +1,25 @@
+/Users/admin/work/TV Theme Project/tools/blender/cinema2.py:26: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new(name); m.use_nodes = True; b = m.node_tree.nodes['Principled BSDF']
+/Users/admin/work/TV Theme Project/tools/blender/cinema2.py:355: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True
+03:26.324  render           | Saved: '/var/folders/ng/yn6zhs8j5k37z00qn9grvdcr0000gn/T/cine2/back.png'
+04:24.543  render           | Saved: '/var/folders/ng/yn6zhs8j5k37z00qn9grvdcr0000gn/T/cine2/lit.png'
+04:38.463  render           | Saved: '/var/folders/ng/yn6zhs8j5k37z00qn9grvdcr0000gn/T/cine2/plq_TONIGHT.png'
+04:50.055  render           | Saved: '/var/folders/ng/yn6zhs8j5k37z00qn9grvdcr0000gn/T/cine2/plq_FAMILY PICK.png'
+05:05.905  render           | Saved: '/var/folders/ng/yn6zhs8j5k37z00qn9grvdcr0000gn/T/cine2/plq_ALSO SHOWING.png'
+06:21.222  render           | Saved: '/var/folders/ng/yn6zhs8j5k37z00qn9grvdcr0000gn/T/cine2/front.png'
+07:02.571  render           | Saved: '/var/folders/ng/yn6zhs8j5k37z00qn9grvdcr0000gn/T/cine2/travL.png'
+07:38.277  render           | Saved: '/var/folders/ng/yn6zhs8j5k37z00qn9grvdcr0000gn/T/cine2/travR.png'
+PASS /var/folders/ng/yn6zhs8j5k37z00qn9grvdcr0000gn/T/cine2/back.png
+PASS /var/folders/ng/yn6zhs8j5k37z00qn9grvdcr0000gn/T/cine2/lit.png
+PASS /var/folders/ng/yn6zhs8j5k37z00qn9grvdcr0000gn/T/cine2/plq_TONIGHT.png
+PASS /var/folders/ng/yn6zhs8j5k37z00qn9grvdcr0000gn/T/cine2/plq_FAMILY PICK.png
+PASS /var/folders/ng/yn6zhs8j5k37z00qn9grvdcr0000gn/T/cine2/plq_ALSO SHOWING.png
+PASS /var/folders/ng/yn6zhs8j5k37z00qn9grvdcr0000gn/T/cine2/front.png
+PASS /var/folders/ng/yn6zhs8j5k37z00qn9grvdcr0000gn/T/cine2/travL.png
+PASS /var/folders/ng/yn6zhs8j5k37z00qn9grvdcr0000gn/T/cine2/travR.png
+CINEMA2 DONE {"board": [524, 227, 1395, 387], "rows": [{"cap": 23.8, "base": 266.5}, {"cap": 51.5, "base": 333.0}, {"cap": 23.8, "base": 371.7}], "cards": [[590, 457, 779, 737], [866, 457, 1054, 737], [1142, 457, 1328, 737]], "openings": [[591, 460, 773, 735], [869, 460, 1050, 735], [1147, 460, 1327, 735]], "lit": [[502, 365, 858, 771], [782, 365, 1137, 771], [1062, 365, 1415, 771]], "plaques": [[604, 766, 760, 801], [882, 766, 1038, 801], [1160, 766, 1316, 801]], "clip": [168, 143, 1743, 912], "trav": {"travL": [168, 19, 970, 909], "travR": [951, 20, 1743, 910]}, "bulbs": [[507.0, 211.1], [508.3, 402.2], 
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:21)
+
+Blender quit
+blender -b --factory-startup --python tools/blender/cinema2.py --   128  1892.27s user 78.72s system 425% cpu 7:42.79 total

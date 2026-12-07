@@ -1,0 +1,56 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Widgets mock</title>
+<style>
+html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #0b1030 url(assets/street1.jpg) 0 0 / 1920px 1080px; font-family: 'SF Pro Display', 'Helvetica Neue', 'SamsungOne', sans-serif; color: #fff; }
+/* Glass panes are baked from the exact street pixels behind them (frost + vibrancy + lens-bent edges + specular rim). */
+.w { position: absolute; border-radius: 44px; background-size: 100% 100%; box-shadow: 0 22px 50px rgba(0,0,30,0.45); }
+.lbl { font-size: 15px; letter-spacing: 2.5px; text-transform: uppercase; font-weight: 600; color: rgba(255,255,255,0.72); }
+.big { font-weight: 200; line-height: 1; letter-spacing: -2px; text-shadow: 0 1px 12px rgba(0,0,40,0.25); }
+.mut { color: rgba(255,255,255,0.78); }
+#time { left: 96px; top: 52px; width: 220px; height: 220px; background-image: url(assets/glass_v1_time.png); }
+#time .lbl { position: absolute; left: 28px; top: 30px; color: #ffb4a8; }
+#time .big { position: absolute; left: 24px; top: 62px; font-size: 84px; }
+#time .d { position: absolute; left: 28px; top: 160px; font-size: 22px; font-weight: 500; }
+#weather { left: 332px; top: 52px; width: 440px; height: 220px; background-image: url(assets/glass_v1_weather.png); }
+#weather .lbl { position: absolute; left: 30px; top: 30px; }
+#weather .big { position: absolute; left: 26px; top: 58px; font-size: 96px; }
+#weather .cond { position: absolute; left: 30px; top: 162px; font-size: 20px; font-weight: 500; }
+#weather .row { position: absolute; left: 30px; top: 190px; font-size: 17px; }
+#weather .row b { font-weight: 600; margin-right: 14px; }
+#wico { position: absolute; right: 6px; top: -4px; width: 230px; height: 230px; background: url(assets/w3d_clearnight.png) 0 0 / 1840px 1380px; animation: wx 4s steps(1) infinite; }
+#wglow { position: absolute; right: 56px; top: 24px; width: 150px; height: 150px; border-radius: 75px; background: radial-gradient(rgba(255,200,110,0.45), rgba(255,200,110,0) 70%); }
+#air { left: 96px; top: 288px; width: 676px; height: 150px; background-image: url(assets/glass_v1_air.png); }
+#air .lbl { position: absolute; left: 30px; top: 26px; }
+#air .v { position: absolute; left: 30px; top: 50px; font-size: 50px; font-weight: 300; }
+#air .v small { font-size: 20px; font-weight: 600; color: #ffd166; margin-left: 8px; letter-spacing: 0; }
+#air .bar { position: absolute; left: 30px; top: 116px; width: 190px; height: 6px; border-radius: 3px; background: linear-gradient(90deg, #4cd964, #ffd166 35%, #ff9500 55%, #ff3b30 75%, #a033ff); }
+#air .bar i { position: absolute; left: 70px; top: -4px; width: 14px; height: 14px; border-radius: 7px; background: #fff; box-shadow: 0 0 0 3px rgba(0,0,0,0.25); }
+.who { position: absolute; top: 18px; width: 140px; text-align: center; }
+.face { position: relative; width: 74px; height: 74px; margin: 0 auto; border-radius: 37px; background: rgba(255,255,255,0.14) 50% 50% / 100% 100% no-repeat;
+  box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.6), 0 0 0 3px var(--ring), 0 6px 18px rgba(0,0,30,0.35); overflow: visible; }
+.face .p { position: absolute; left: 50%; top: 30px; width: 14px; height: 14px; margin-left: -7px; border-radius: 7px; background: var(--puff); opacity: 0; animation: puff 3.2s ease-out infinite; }
+.face .p.b { animation-delay: 1.6s; }
+.n { font-size: 16px; font-weight: 600; margin-top: 10px; }
+.s { font-size: 14px; color: rgba(255,255,255,0.75); margin-top: 2px; }
+@keyframes puff { 0% { opacity: 0; transform: translate3d(0, 0, 0) scale(0.5); } 20% { opacity: 0.85; } 100% { opacity: 0; transform: translate3d(34px, -34px, 0) scale(2.2); } }
+.cap { position: absolute; left: 96px; bottom: 40px; font-size: 22px; background: rgba(0,0,0,0.55); padding: 8px 16px; border-radius: 10px; }
+</style></head>
+<body>
+<div class="w" id="time"><div class="lbl">Wednesday</div><div class="big">7:42</div><div class="d">18 November</div></div>
+
+<div class="w" id="weather"><div class="lbl">Bengaluru · Tonight</div><div class="big">14°</div>
+  <div class="cond">Mostly clear</div><div class="row mut"><b>H 24°</b><b>L 13°</b><b>☂ 10%</b><b>☾ Sunset 5:42</b></div>
+  <div id="wglow"></div><div id="wico"></div></div>
+
+<div class="w" id="air"><div class="lbl">Breathing tonight</div><div class="v">112<small>MODERATE</small></div><div class="bar"><i></i></div>
+  <div class="who" style="left:250px;--ring:#4cd964;--puff:rgba(255,255,255,0.75)"><div class="face" style="background-image:url(assets/face_pip.png)"><i class="p"></i><i class="p b"></i></div><div class="n">Pip</div><div class="s">Fine outdoors</div></div>
+  <div class="who" style="left:390px;--ring:#ffd166;--puff:rgba(255,209,102,0.7)"><div class="face" style="background-image:url(assets/face_cat.png);background-size:150%"><i class="p"></i><i class="p b"></i></div><div class="n">Yuki</div><div class="s">Close the window</div></div>
+  <div class="who" style="left:530px;--ring:#ffd166;--puff:rgba(255,209,102,0.7)"><div class="face" style="background-image:url(assets/face_dog.png);background-size:150%"><i class="p"></i><i class="p b"></i></div><div class="n">Biscuit</div><div class="s">Short walk only</div></div>
+</div>
+<div class="cap">Apple glass widgets · baked refraction · 3D icons (mock data)</div>
+<script>
+/* 48-frame weather sprite at 12 fps, stepped by JS so it is cheap on the TV */
+var f = 0, ico = document.getElementById('wico'); ico.style.animation = 'none';
+setInterval(function () { f = (f + 1) % 48; ico.style.backgroundPosition = (-(f % 8) * 230) + 'px ' + (-Math.floor(f / 8) * 230) + 'px'; }, 83);
+</script>
+</body></html>

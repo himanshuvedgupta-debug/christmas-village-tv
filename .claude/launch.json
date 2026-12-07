@@ -1,0 +1,1 @@
+{ "version": "0.0.1", "configurations": [ { "name": "tvapp", "runtimeExecutable": "python3", "runtimeArgs": ["-m", "http.server", "8811", "--directory", "tv-test"], "port": 8811 } ] }

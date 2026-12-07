@@ -1,0 +1,65 @@
+00:00.733  blend            | Read blend: "/Users/admin/work/TV Theme Project/assets-src/rigs/snow/Snow/snow_v4.2.blend"
+/Users/admin/work/TV Theme Project/tools/blender/pip_snow.py:636: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w = bpy.data.worlds.new('pip_night'); scene.world = w; w.use_nodes = True
+/Users/admin/work/TV Theme Project/tools/blender/pip_snow.py:72: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new(name); m.use_nodes = True
+00:22.698  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/idle/f_0001.png'
+00:31.463  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/idle/f_0002.png'
+00:41.757  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/idle/f_0003.png'
+00:50.915  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/idle/f_0004.png'
+01:00.259  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/idle/f_0005.png'
+01:10.333  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/idle/f_0006.png'
+01:19.248  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/idle/f_0007.png'
+01:27.831  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/idle/f_0008.png'
+01:36.477  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/idle/f_0009.png'
+01:45.330  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/idle/f_0010.png'
+01:53.136  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/idle/f_0011.png'
+02:01.307  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/idle/f_0012.png'
+02:12.137  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/idle/f_0013.png'
+02:21.693  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/idle/f_0014.png'
+02:30.862  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/idle/f_0015.png'
+02:39.805  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/idle/f_0016.png'
+02:48.083  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/idle/f_0017.png'
+02:58.243  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/idle/f_0018.png'
+03:07.433  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/idle/f_0019.png'
+03:18.034  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/idle/f_0020.png'
+03:29.533  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/idle/f_0021.png'
+03:40.902  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/idle/f_0022.png'
+03:49.496  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/idle/f_0023.png'
+03:59.460  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/idle/f_0024.png'
+04:10.427  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/idle/f_0025.png'
+04:20.690  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/idle/f_0026.png'
+04:32.206  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/idle/f_0027.png'
+04:42.145  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/idle/f_0028.png'
+04:51.622  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/idle/f_0029.png'
+05:02.171  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/idle/f_0030.png'
+05:11.958  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/idle/f_0031.png'
+05:20.782  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/idle/f_0032.png'
+05:30.971  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/idle/f_0033.png'
+05:41.024  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/idle/f_0034.png'
+05:49.675  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/idle/f_0035.png'
+05:58.102  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/idle/f_0036.png'
+06:08.097  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/idle/f_0037.png'
+06:17.497  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/idle/f_0038.png'
+06:27.249  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/idle/f_0039.png'
+06:37.162  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/idle/f_0040.png'
+06:47.626  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/idle/f_0041.png'
+06:56.536  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/idle/f_0042.png'
+07:06.426  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/idle/f_0043.png'
+07:15.850  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/idle/f_0044.png'
+07:27.168  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/idle/f_0045.png'
+07:36.928  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/idle/f_0046.png'
+07:47.117  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/idle/f_0047.png'
+07:57.513  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/idle/f_0048.png'
+HOLLY waist fit 0.144 0.108 -0.031
+HOLLY boot fit L [0.076, 0.069, 0.066, 0.066]
+HOLLY boot fit R [0.083, 0.066, 0.066, 0.07]
+HOLLY parented 82
+ELF height ~ 1.184 m  foot drop 0.121
+BONE FK-UpperArm.L (0.142, 0.011, 0.85) (0.193, 0.021, 0.673)
+BONE FK-UpperArm.R (-0.127, -0.005, 0.868) (-0.207, -0.002, 0.701)
+RENDERED ANIM /Users/admin/work/TV Theme Project/design/holly-anim2/idle
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:21)
+scripts disabled for "/Users/admin/work/TV Theme Project/assets-src/rigs/snow/Snow/snow_v4.2.blend", skipping 'cloudrig.py'
+
+Blender quit

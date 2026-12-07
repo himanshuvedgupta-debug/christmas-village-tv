@@ -1,0 +1,7 @@
+    <tizen:service id="XmasExp001.ReturnWatch" auto-restart="false" on-boot="false">
+        <tizen:content src="service/return-watch.js"/>
+        <tizen:name>Christmas Express Return</tizen:name>
+        <tizen:icon src="icon.png"/>
+        <tizen:description>Brings Christmas Express back when an app opened from it exits.</tizen:description>
+        <tizen:category name="http://tizen.org/category/service"/>
+    </tizen:service>

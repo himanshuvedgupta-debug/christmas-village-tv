@@ -1,0 +1,15 @@
+/Users/admin/work/TV Theme Project/tools/blender/weather3d.py:16: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new('moon'); m.use_nodes = True; nt = m.node_tree; b = nt.nodes['Principled BSDF']
+/Users/admin/work/TV Theme Project/tools/blender/weather3d.py:28: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  hm = bpy.data.materials.new('halo'); hm.use_nodes = True; hn = hm.node_tree; hn.nodes.clear()
+/Users/admin/work/TV Theme Project/tools/blender/weather3d.py:41: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  cm = bpy.data.materials.new(name + 'v'); cm.use_nodes = True; cn = cm.node_tree; cn.nodes.clear()
+/Users/admin/work/TV Theme Project/tools/blender/weather3d.py:55: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  sm = bpy.data.materials.new('star'); sm.use_nodes = True; sb = sm.node_tree.nodes['Principled BSDF']
+/Users/admin/work/TV Theme Project/tools/blender/weather3d.py:80: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True
+00:11.214  render           | Saved: '/Users/admin/work/TV Theme Project/design/w3d/still.png'
+WEATHER DONE
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:21)
+
+Blender quit

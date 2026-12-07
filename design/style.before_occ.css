@@ -1,0 +1,195 @@
+html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; position: relative; font-family: Georgia, 'Times New Roman', serif; color: #f3e6c8; }
+#bg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+#vignette { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(5,8,15,0.42) 0, rgba(5,8,15,0) 18%, rgba(5,8,15,0) 70%, rgba(5,8,15,0.3) 100%); }
+body.scene #vignette { display: none; }
+
+/* ---------- top bar ---------- */
+#top { position: absolute; left: 96px; right: 96px; top: 56px; height: 90px; }
+#brand { float: left; font-size: 58px; letter-spacing: 1px; text-shadow: 0 3px 18px rgba(0,0,0,0.8); }
+#brand span { display: block; font-family: sans-serif; font-size: 20px; letter-spacing: 4px; text-transform: uppercase; color: #c9a25a; margin-top: 2px; }
+#widgets { float: right; margin-top: 10px; }
+.chip { display: inline-block; margin-left: 14px; padding: 10px 20px; font-family: sans-serif; font-size: 22px; color: #e9dcc0;
+  background: rgba(14, 10, 8, 0.72); border: 2px solid rgba(201,162,90,0.55); border-radius: 30px; }
+.chip b { color: #fff3d6; font-weight: normal; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #e9dcc0; margin-right: 10px; vertical-align: 2px; }
+.dot.gold { background: #f2b45c; box-shadow: 0 0 10px #f2b45c; } .dot.blue { background: #7ab8ff; }
+
+/* ---------- shelf: brass-framed station plaques ---------- */
+#shelfwrap { position: absolute; left: 0; width: 1920px; bottom: 40px; height: 470px; overflow: hidden; }
+#shelf { position: absolute; left: 0; top: 0; transition: transform 0.45s ease-out; }
+.tile { position: absolute; top: 290px; width: 300px; height: 170px; box-sizing: border-box; padding: 26px 24px 0 24px;
+  background: linear-gradient(to bottom, #2a1a10 0, #1a0f09 100%); border: 3px solid #6b5130; border-radius: 14px;
+  box-shadow: inset 0 0 0 2px rgba(0,0,0,0.6), 0 10px 30px rgba(0,0,0,0.55); transition: transform 0.2s ease-out, border-color 0.2s, box-shadow 0.2s; }
+.tile .lamp { position: absolute; right: 20px; top: 22px; width: 14px; height: 14px; border-radius: 50%; opacity: 0.55; }
+.tile b { display: block; font-size: 32px; font-weight: normal; color: #f6e7c4; line-height: 1.1; }
+.tile i { display: block; margin-top: 10px; font-family: sans-serif; font-style: normal; font-size: 19px; letter-spacing: 1px; color: #b8a27a; }
+.tile.focus { border-color: #f2b45c; transform: translateY(-10px) scale(1.06);
+  box-shadow: inset 0 0 0 2px rgba(0,0,0,0.6), 0 0 40px rgba(242,180,92,0.45), 0 14px 34px rgba(0,0,0,0.6); }
+.tile.focus .lamp { opacity: 1; }
+
+/* ---------- Pip + effects ---------- */
+#pip { position: absolute; left: 0; top: 0; width: 204px; height: 306px; background: url(assets/pip-idle.png) 0 0 no-repeat; will-change: transform; }
+#pipsh { position: absolute; left: 0; top: 0; width: 120px; height: 26px; border-radius: 50%; background: radial-gradient(ellipse at center, rgba(10,8,30,0.55) 0%, rgba(10,8,30,0.25) 45%, rgba(10,8,30,0) 70%); will-change: transform; }   /* soft contact shadow under Pip's feet */
+#splat { position: absolute; left: 760px; top: 260px; width: 420px; height: 380px; border-radius: 48% 52% 45% 55%; opacity: 0; pointer-events: none;
+  background: radial-gradient(circle at 45% 45%, rgba(255,255,255,0.95) 0, rgba(235,242,255,0.9) 38%, rgba(220,232,250,0.55) 58%, rgba(220,232,250,0) 72%); }
+#splat.show { animation: splat 2.6s ease-out forwards; }
+@keyframes splat { 0% { opacity: 0; transform: scale(0.3); } 8% { opacity: 1; transform: scale(1.05); } 14% { transform: scale(1); } 70% { opacity: 0.9; transform: translateY(40px); } 100% { opacity: 0; transform: translateY(120px); } }
+#fade { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background: #000; opacity: 0; pointer-events: none; transition: opacity 0.6s; }
+#fade.on { opacity: 1; }
+#fade.glow { background: radial-gradient(circle at 50% 55%, #fff3cf 0, #f2b45c 35%, #000 75%); }
+
+/* ---------- panels (Carols, About) ---------- */
+#panel { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background: rgba(3,5,10,0.72); transition: opacity 0.3s; }
+#panel.hidden { opacity: 0; pointer-events: none; }
+#panelBox { position: absolute; left: 460px; top: 170px; width: 1000px; padding: 48px 60px; box-sizing: border-box;
+  background: linear-gradient(#24170e, #140c07); border: 4px solid #8a6a3a; border-radius: 20px; box-shadow: 0 0 80px rgba(242,180,92,0.25); }
+#panelBox h2 { margin: 0 0 24px; font-weight: normal; font-size: 46px; color: #f6e7c4; }
+#panelBody { font-family: sans-serif; font-size: 24px; line-height: 1.55; color: #e2d3b2; }
+#panelBody .song { padding: 12px 18px; border-radius: 10px; border: 2px solid transparent; }
+#panelBody .song.focus { border-color: #f2b45c; background: rgba(242,180,92,0.1); }
+#panelBody small { color: #a8957a; font-size: 19px; }
+.hint { margin: 26px 0 0; font-family: sans-serif; font-size: 18px; color: #a8957a; }
+
+/* ---------- dev HUD ---------- */
+#hud { position: absolute; left: 96px; top: 158px; padding: 8px 14px; background: rgba(0,0,0,0.55); border-radius: 8px; font: 16px monospace; color: #9fb3c8; }
+#hud b { color: #ffd77a; font-weight: normal; }
+
+/* ---------- gingerbread building tiles with a frosted-glass name card ---------- */
+.tile.house { top: 70px; height: 390px; padding: 0; background: none; border: 0; box-shadow: none; }
+.tile.house img { position: absolute; left: -45px; top: -70px; width: 390px; height: 416px; }
+.tile.house .glass { position: absolute; left: 22px; right: 22px; bottom: 0; height: 78px; box-sizing: border-box; padding: 12px 18px 0 18px; border-radius: 20px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.24) 0, rgba(255,255,255,0.08) 55%, rgba(255,255,255,0.14) 100%);
+  border: 1.5px solid rgba(255,255,255,0.42);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.65), inset 0 -12px 24px rgba(120,160,255,0.08), 0 12px 30px rgba(0,0,0,0.35);
+  transition: border-color 0.2s, box-shadow 0.2s; }
+.tile.house .glass b { font-size: 28px; color: #fff8ec; text-shadow: 0 2px 8px rgba(0,0,0,0.5); }
+.tile.house .glass i { margin-top: 4px; font-size: 17px; color: rgba(255,240,215,0.8); }
+.tile.house .lamp { top: 16px; right: 16px; }
+.tile.house.focus { transform: translateY(-8px) scale(1.04); box-shadow: none; }
+.tile.house.focus .glass { border-color: rgba(255,214,140,0.95);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.8), 0 0 36px rgba(242,180,92,0.5), 0 12px 30px rgba(0,0,0,0.35); }
+
+.tile.house.focus { transform: translateY(-16px); }
+
+
+/* ---------- Main Street focus: warm light spilling over the chosen shop + its name in the snow ---------- */
+.shop { position: absolute; opacity: 0; transition: opacity 0.35s ease-out;
+  background: radial-gradient(ellipse 50% 50% at 50% 55%, rgba(255,214,140,0.30) 0, rgba(255,190,110,0.14) 45%, rgba(255,190,110,0) 72%); }
+.shop.focus { opacity: 1; }
+.shop b { position: absolute; left: 0; right: 0; text-align: center; font-weight: normal; font-size: 34px; color: #fff4dc; letter-spacing: 1px;
+  text-shadow: 0 0 14px rgba(255,190,110,0.9), 0 2px 6px rgba(0,0,0,0.9); }
+#shelf { transition: opacity 0.6s; }
+
+/* ---------- Advent tower display ---------- */
+#advent { position: absolute; display: flex; align-items: flex-start; justify-content: center; box-sizing: border-box; padding: 6px 6px 12px; }
+#flaps { display: flex; align-items: center; height: 100%; }
+#flaps span { position: relative; display: inline-block; width: 22px; height: 34px; margin: 0 1px; text-align: center;
+  font: bold 27px/34px Georgia, serif; color: #ffd98a; text-shadow: 0 0 8px rgba(255,190,90,0.85);
+  background: linear-gradient(#3a2414 0, #24150b 49%, #140b05 51%, #2c1a0e 100%); border-radius: 3px;
+  box-shadow: inset 0 0 0 1px rgba(232,190,110,0.45), 0 1px 0 rgba(0,0,0,0.6); }
+#flaps span.flip { animation: flap 0.28s ease-out; }
+@keyframes flap { 0% { transform: scaleY(0.1); } 100% { transform: scaleY(1); } }
+#flaps i { font-style: normal; font: bold 22px Georgia, serif; color: #e8be6e; margin: 0 2px; text-shadow: 0 0 6px rgba(255,190,90,0.7); }
+#advent b { position: absolute; bottom: 1px; font: 9px/10px sans-serif; letter-spacing: 1px; color: #e8be6e; opacity: 0.85; }
+#flaps em { font-style: normal; font-size: 28px; color: #ffd98a; text-shadow: 0 0 10px rgba(255,200,110,0.9); }
+.door { position: absolute; width: 48px; height: 44px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(255,226,150,0.75) 0, rgba(255,190,90,0.3) 45%, rgba(255,190,90,0) 70%); }
+.door.today { animation: twinkle 1.6s ease-in-out infinite; }
+@keyframes twinkle { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+
+/* ---------- Nativity moment ---------- */
+#starglow { position: absolute; width: 180px; height: 180px; border-radius: 50%; opacity: 0; pointer-events: none; transition: opacity 1.2s;
+  background: radial-gradient(circle, rgba(255,250,225,0.95) 0, rgba(255,226,150,0.5) 25%, rgba(255,200,110,0) 65%); }
+#starglow.on { opacity: 1; animation: twinkle 3s ease-in-out infinite 1.2s; }
+#fade.on { transition: opacity 1.2s; }
+#shelfwrap { top: 0; bottom: auto; height: 1080px; overflow: visible; pointer-events: none; }
+
+/* ---------- pan between the two sides of Main Street ---------- */
+body { transition: transform 0.6s ease-in-out, opacity 0.6s ease-in-out; }
+body.panOutL { transform: translateX(-260px); opacity: 0; }   /* html underneath already shows the next street's still */
+body.panOutR { transform: translateX(260px); opacity: 0; }
+body.panInR { transform: translateX(260px); opacity: 0; transition: none; }
+body.panInL { transform: translateX(-260px); opacity: 0; transition: none; }
+
+#panimg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; display: none; will-change: transform, opacity; }   /* street-change sweep */
+
+/* opening splash: frost clears, Pip waves, title, then the street dissolves in */
+#splash { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; z-index: 999; background: #0b1030; opacity: 1; transition: opacity 0.8s ease; }
+#splash.gone { opacity: 0; }
+#splashTile { position: absolute; left: 750px; top: 190px; width: 420px; height: 420px; border-radius: 94px; overflow: hidden;
+  background: url(assets/splash.jpg) 0 0 / 2520px 2520px no-repeat; box-shadow: 0 30px 80px rgba(0,0,0,0.55), 0 0 140px rgba(255,190,110,0.22); }
+#splashTitle { position: absolute; left: 0; top: 670px; width: 1920px; text-align: center; font-size: 76px; color: #f6e7c4; letter-spacing: 1px;
+  text-shadow: 0 4px 24px rgba(255,190,110,0.35); opacity: 0; transform: translate3d(0, 18px, 0); transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.3, 1); }
+#splashTitle span { display: block; font-family: sans-serif; font-size: 22px; letter-spacing: 6px; text-transform: uppercase; color: #c9a25a; margin-top: 10px; }
+#splashTitle.on { opacity: 1; transform: translate3d(0, 0, 0); }
+#brand { display: none; }
+
+/* ================= Apple-style lock-screen clock + Liquid Glass widgets (80% size) ================= */
+@font-face { font-family: 'InterV'; src: url(fonts/Inter.woff2) format('woff2'); font-weight: 100 900; }
+#top { position: absolute; left: 0; top: 0; width: 0; height: 0; right: auto; font-family: 'InterV', sans-serif; color: #fff; -webkit-font-smoothing: antialiased; }
+.tn { font-feature-settings: 'tnum' 1, 'cv11' 1; }
+#wdate { position: absolute; left: 100px; top: 52px; width: 600px; font-size: 22px; font-weight: 600; color: rgba(255,255,255,0.86); text-shadow: 0 1px 12px rgba(0,0,40,0.5); }
+#clock { position: absolute; left: 94px; top: 80px; font-size: 120px; font-weight: 250; letter-spacing: -5px; line-height: 1; color: rgba(255,250,240,0.96); text-shadow: 0 2px 26px rgba(0,0,40,0.45); }
+.gw { position: absolute; left: 96px; width: 352px; border-radius: 29px; background-size: 100% 100%; box-shadow: 0 15px 38px rgba(0,0,30,0.38), 0 2px 5px rgba(0,0,30,0.2); }
+.gw .cap { position: absolute; left: 23px; top: 19px; font-size: 12.5px; font-weight: 650; letter-spacing: 1.4px; text-transform: uppercase; color: rgba(255,255,255,0.64); }
+#wx { top: 214px; height: 144px; background-image: url(assets/glass_v1_wx.png); }
+#wx .t { position: absolute; left: 19px; top: 37px; font-size: 62px; font-weight: 250; letter-spacing: -2.5px; line-height: 1; }
+#wx .c { position: absolute; left: 23px; top: 102px; font-size: 15.5px; font-weight: 560; white-space: nowrap; }
+#wx .m { position: absolute; left: 23px; top: 121px; font-size: 13.5px; font-weight: 500; color: rgba(255,255,255,0.72); white-space: nowrap; }
+#wx .m span { margin-right: 11px; } #wx .m b { font-weight: 500; }
+#wx svg.i { width: 13px; height: 13px; vertical-align: -2px; margin-right: 3px; }
+#wxGlow { position: absolute; right: 42px; top: 16px; width: 120px; height: 120px; border-radius: 60px; background: radial-gradient(rgba(255,196,120,0.42), rgba(255,196,120,0.12) 45%, rgba(255,196,120,0) 70%); }
+#wxIco { position: absolute; right: 2px; top: -20px; width: 184px; height: 184px; background: url(assets/wx_clearnight.png) 0 0 / 1472px 1104px; }
+#aq { top: 374px; height: 124px; background-image: url(assets/glass_v1_aq.png); }
+#aq .aqi { position: absolute; left: 21px; top: 38px; font-size: 42px; font-weight: 300; letter-spacing: -1.2px; }
+#aq .meter { position: absolute; left: 23px; top: 87px; width: 96px; height: 5px; border-radius: 3px; background: rgba(255,255,255,0.18); overflow: hidden; }
+#aq .meter i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 3px; background: linear-gradient(90deg, #5ee08a, #ffd36b, #ff8a3d, #ff4d4d); background-size: 96px 5px; }
+#aq .lvl { position: absolute; left: 23px; top: 96px; font-size: 13px; font-weight: 600; }
+.pal { position: absolute; top: 0; width: 72px; text-align: center; }
+#palPip { left: 136px; } #palYuki { left: 208px; } #palPearl { left: 280px; }
+.disc { position: relative; width: 56px; height: 56px; margin: 22px auto 0; border-radius: 28px;
+  background: linear-gradient(160deg, rgba(255,255,255,0.32), rgba(255,255,255,0.08)); box-shadow: inset 0 1px 0 rgba(255,255,255,0.7), inset 0 0 0 1px rgba(255,255,255,0.18), 0 5px 12px rgba(0,0,30,0.3); }
+.disc:after { content: ''; position: absolute; left: -3px; top: -3px; right: -3px; bottom: -3px; border-radius: 31px; border: 2px solid var(--ring, #5ee08a); }
+.head { position: absolute; left: -7px; bottom: 0; width: 70px; height: 80px; border-radius: 0 0 35px 35px; overflow: hidden; }
+.head i { position: absolute; left: 0; bottom: -5px; width: 70px; height: 70px; background-size: 100% 100%; animation: breathe 4.2s ease-in-out infinite; transform-origin: 50% 90%; }
+#palYuki .head i { animation-delay: 1.4s; } #palPearl .head i { animation-delay: 2.8s; }
+@keyframes breathe { 0%, 100% { transform: translate3d(0, 0, 0) scale(1); } 45% { transform: translate3d(0, -1px, 0) scale(1.035); } }
+.pal .nm { font-size: 12.5px; font-weight: 650; margin-top: 6px; }
+.pal .st { font-size: 11px; font-weight: 500; color: rgba(255,255,255,0.72); margin-top: 1px; white-space: nowrap; margin-left: -10px; margin-right: -10px; }
+
+/* ice-crystal snowflakes resting on the glass corners; a slow shimmer like light catching ice */
+.flk { position: absolute; display: block; background-size: 100% 100%; animation: shimmer 6s ease-in-out infinite; }
+@keyframes shimmer { 0%, 100% { opacity: 0.82; } 50% { opacity: 1; } }
+/* AQI portraits v2: clean round glass portraits, no rings / pop-out; status shown by a small coloured dot */
+.disc:after { display: none; }
+.head { left: 3px; top: 3px; bottom: auto; width: 50px; height: 50px; border-radius: 25px; }
+.head i { left: 0; top: 0; bottom: auto; width: 50px; height: 50px; background-size: 118% 118%; background-position: 50% 30%; }
+.pal .nm:before { content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 4px; margin-right: 5px; vertical-align: 1px; background: var(--ring, #5ee08a); box-shadow: 0 0 6px var(--ring, #5ee08a); }
+
+/* Santa's rooftop journey: separate X / Y layers give real arcs; a window of baked scenery rides with him so he passes BEHIND the houses and tree */
+#santaX, #santaY, #occX { position: absolute; left: 0; top: 0; display: none; will-change: transform; }
+#santa { width: 220px; height: 81px; margin: -7px 0 0 -10px; background: url(assets/santa.png) 0 0 / 880px 324px no-repeat; transform-origin: 28% 80%; transition: transform 900ms ease-in-out; will-change: transform; }
+#occX { top: 130px; width: 310px; height: 550px; overflow: hidden; }
+#occI { position: absolute; left: 0; top: 0; width: 1920px; height: 550px; background-size: 1920px 550px; will-change: transform; }
+#santaPuff { position: absolute; left: 0; top: 0; width: 90px; height: 30px; border-radius: 50%; display: none; background: radial-gradient(ellipse at center, rgba(255,255,255,0.95), rgba(235,242,255,0.5) 45%, rgba(235,242,255,0) 72%); }
+/* ===== Carols: Apple-style glass sheet (pure glass baked from the street behind) ===== */
+#panel.carols { background: rgba(3,5,20,0.18); }
+#panel.carols #panelBox { left: 1180px; top: 176px; width: 640px; height: 700px; padding: 40px 34px; border: 0; border-radius: 44px;
+  background: url(assets/glass_v1_sheet.png) 0 0 / 640px 700px; box-shadow: 0 30px 70px rgba(0,0,30,0.45); font-family: 'InterV', sans-serif; }
+#panel.carols.v2 #panelBox { background-image: url(assets/glass_v2_sheet.png); }
+#panel.carols h2 { font-family: 'InterV', sans-serif; font-size: 40px; font-weight: 700; letter-spacing: -0.8px; color: #fff; margin: 0 0 4px 10px; }
+#panel.carols h2:after { content: 'Public-domain recordings'; display: block; font-size: 15px; font-weight: 500; letter-spacing: 0; color: rgba(255,255,255,0.6); margin-top: 4px; }
+#panel.carols #panelBody { margin-top: 18px; font-family: 'InterV', sans-serif; }
+#panel.carols .song { position: relative; height: 84px; margin: 0 0 6px; padding: 0 0 0 104px; border: 0; border-radius: 22px; color: #fff;
+  transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.3, 1), background-color 0.18s; }
+#panel.carols .song.focus { background: rgba(255,255,255,0.16); box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 10px 26px rgba(0,0,30,0.3); transform: scale(1.035); }
+#panel.carols .art { position: absolute; left: 12px; top: 8px; width: 68px; height: 68px; border-radius: 14px; background-size: cover; box-shadow: 0 4px 12px rgba(0,0,0,0.35); }
+#panel.carols .tt { padding-top: 16px; font-size: 22px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 60px; }
+#panel.carols .ss { font-size: 15px; font-weight: 500; color: rgba(255,255,255,0.62); margin-top: 3px; }
+#panel.carols .song.stop { height: 60px; padding-left: 24px; } #panel.carols .song.stop .tt { padding-top: 17px; font-size: 19px; color: rgba(255,255,255,0.8); }
+.eq { position: absolute; right: 24px; top: 30px; width: 22px; height: 22px; }
+.eq i { position: absolute; bottom: 0; width: 4px; height: 22px; border-radius: 2px; background: #ffd36b; transform-origin: 50% 100%; animation: eq 0.9s ease-in-out infinite; }
+.eq i:nth-child(1) { left: 0; } .eq i:nth-child(2) { left: 9px; animation-delay: 0.3s; } .eq i:nth-child(3) { left: 18px; animation-delay: 0.6s; }
+@keyframes eq { 0%, 100% { transform: scaleY(0.3); } 50% { transform: scaleY(1); } }
+#panel.carols .hint { margin: 12px 0 0 10px; font-family: 'InterV', sans-serif; font-size: 14px; color: rgba(255,255,255,0.5); }

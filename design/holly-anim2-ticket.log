@@ -1,0 +1,66 @@
+00:02.478  blend            | Read blend: "/Users/admin/work/TV Theme Project/assets-src/rigs/snow/Snow/snow_v4.2.blend"
+/Users/admin/work/TV Theme Project/tools/blender/pip_snow.py:636: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w = bpy.data.worlds.new('pip_night'); scene.world = w; w.use_nodes = True
+/Users/admin/work/TV Theme Project/tools/blender/pip_snow.py:72: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new(name); m.use_nodes = True
+00:23.603  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/ticket/f_0001.png'
+00:34.258  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/ticket/f_0002.png'
+00:43.185  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/ticket/f_0003.png'
+00:52.249  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/ticket/f_0004.png'
+01:02.207  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/ticket/f_0005.png'
+01:12.086  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/ticket/f_0006.png'
+01:21.578  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/ticket/f_0007.png'
+01:30.055  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/ticket/f_0008.png'
+01:39.177  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/ticket/f_0009.png'
+01:47.119  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/ticket/f_0010.png'
+01:55.497  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/ticket/f_0011.png'
+02:05.151  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/ticket/f_0012.png'
+02:15.822  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/ticket/f_0013.png'
+02:25.592  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/ticket/f_0014.png'
+02:35.186  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/ticket/f_0015.png'
+02:44.795  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/ticket/f_0016.png'
+02:55.349  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/ticket/f_0017.png'
+03:07.456  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/ticket/f_0018.png'
+03:20.221  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/ticket/f_0019.png'
+03:30.563  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/ticket/f_0020.png'
+03:40.955  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/ticket/f_0021.png'
+03:52.053  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/ticket/f_0022.png'
+04:01.823  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/ticket/f_0023.png'
+04:10.860  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/ticket/f_0024.png'
+04:18.695  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/ticket/f_0025.png'
+04:28.106  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/ticket/f_0026.png'
+04:37.091  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/ticket/f_0027.png'
+04:44.862  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/ticket/f_0028.png'
+04:53.172  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/ticket/f_0029.png'
+05:01.045  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/ticket/f_0030.png'
+05:09.202  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/ticket/f_0031.png'
+05:17.928  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/ticket/f_0032.png'
+05:26.473  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/ticket/f_0033.png'
+05:35.006  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/ticket/f_0034.png'
+05:43.195  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/ticket/f_0035.png'
+05:51.307  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/ticket/f_0036.png'
+05:59.268  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/ticket/f_0037.png'
+06:07.712  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/ticket/f_0038.png'
+06:16.504  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/ticket/f_0039.png'
+06:25.596  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/ticket/f_0040.png'
+06:34.140  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/ticket/f_0041.png'
+06:44.135  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/ticket/f_0042.png'
+06:53.360  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/ticket/f_0043.png'
+07:01.733  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/ticket/f_0044.png'
+07:10.398  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/ticket/f_0045.png'
+07:18.997  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/ticket/f_0046.png'
+07:27.401  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/ticket/f_0047.png'
+07:36.283  render           | Saved: '/Users/admin/work/TV Theme Project/design/holly-anim2/ticket/f_0048.png'
+HOLLY waist fit 0.144 0.108 -0.031
+HOLLY boot fit L [0.076, 0.069, 0.066, 0.066]
+HOLLY boot fit R [0.083, 0.066, 0.066, 0.07]
+HOLLY parented 82
+ELF height ~ 1.184 m  foot drop 0.121
+BONE FK-UpperArm.L (0.142, 0.011, 0.85) (0.193, 0.021, 0.673)
+BONE FK-UpperArm.R (-0.127, -0.005, 0.868) (-0.207, -0.002, 0.701)
+HOLLY ticket hidden from frame 46 2
+RENDERED ANIM /Users/admin/work/TV Theme Project/design/holly-anim2/ticket
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:21)
+scripts disabled for "/Users/admin/work/TV Theme Project/assets-src/rigs/snow/Snow/snow_v4.2.blend", skipping 'cloudrig.py'
+
+Blender quit
