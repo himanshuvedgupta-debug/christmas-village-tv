@@ -19,13 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-Third-party material in this repository keeps its own licence and is not
-covered by the MIT licence above: the Blender Studio snow character rig
-(CC-BY), Poly Haven textures (CC0), public-domain carol recordings, and
-Open-Meteo data (CC BY 4.0). Adobe Mixamo animation data may not be
-redistributed as raw files; download your own from mixamo.com. App names,
-logos and film titles are trademarks of their owners. See README.md,
-"Licences and credits".
