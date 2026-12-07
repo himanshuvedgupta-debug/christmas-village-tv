@@ -9,11 +9,13 @@ Media for the form is in `store/product-hunt/`.
 Christmas Village: North Pole Express
 ```
 
-## Tagline (57 / 60)
+## Tagline (56 / 60)
 
 ```
-An open-source Christmas village you can fork for your TV
+Open-source Christmas TV app: fork it, theme it, ship it
 ```
+
+Alternative (57): `An open-source Christmas village you can fork for your TV`
 
 ## Links
 
@@ -21,10 +23,10 @@ An open-source Christmas village you can fork for your TV
 - Additional: https://himanshuvedgupta-debug.github.io/christmas-village-privacy/ (privacy policy)
 - Add the Samsung TV store link when it goes live.
 
-## Description (251 / 260)
+## Description (238 / 260)
 
 ```
-I built a cosy 3D Christmas village for Samsung TVs and open-sourced all of it: the app, the Blender scripts and the build tools. Snow, carols, a countdown, live weather and a daily advent ticket. Fork it to make your own Halloween town or lunar base.
+I built a 3D Christmas village for Samsung TVs and open-sourced all of it (MIT): app, Blender scripts and build tools. Fork it to make your own TV app: a Halloween town, a hotel lobby screen, a branded shop window, or a new business idea.
 ```
 
 ## Topics (up to 3)
@@ -39,6 +41,7 @@ Free. Mark it as open source if the form asks.
 
 | Form field | File |
 |---|---|
+| Video (Product Hunt takes a YouTube or Loom link: upload this first) | `store/product-hunt/demo.mp4` (39 s: first-run setup, Main Street, end card; Jingle Bells, public domain). Re-record with `store/record.sh` |
 | Thumbnail (240×240, animated) | `store/product-hunt/thumbnail-240.gif` |
 | Gallery 1: the village, live weather, countdown | `store/product-hunt/gallery-1.jpg` |
 | Gallery 2: the golden advent ticket | `store/product-hunt/gallery-2.jpg` |
@@ -62,7 +65,15 @@ A few things I loved making:
 
 It's free, with no ads, no account and no tracking. Settings stay on the TV.
 
-The bigger reason I'm sharing it: everything is open source (MIT). The repo has the TV app, the Blender scripts that render the village, and the build and deploy tools, plus a 7-step guide to making your own theme: a Halloween town, a lunar base, a seaside promenade. Building for a TV taught me a lot (one media element, ES5 only, animate only opacity and translate), and it's all written up.
+The bigger reason I'm sharing it: everything is open source (MIT), so you can use it to build your own TV apps. The repo has the TV app, the Blender scripts that render the village, and the build and deploy tools, plus a 7-step guide to making your own theme.
+
+The pattern underneath is simple and reusable: a pre-rendered 3D scene where each building opens a TV app, with live overlays (weather, countdowns, characters) on top. Some ideas you could build with it:
+🎃 Seasonal themes: a Halloween town, Diwali streets, a Lunar New Year market
+🏨 A hotel or Airbnb welcome screen where each building opens a guest service or app
+🛍️ A branded ambience screen for a shop, café or event
+👶 A calm kids' room screen, or a world for your own characters
+
+Building for a TV taught me a lot (one media element, ES5 only, animate only opacity and translate), and it's all written up. Change anything, ship it, and if it helps, a ⭐ on GitHub helps others find it.
 
 The Samsung store version is in review now. Until then you can install it on your own Samsung TV in Developer Mode using the README.
 
