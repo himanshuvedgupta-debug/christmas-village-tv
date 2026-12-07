@@ -245,35 +245,89 @@ body.panInL { transform: translateX(-260px); opacity: 0; transition: none; }
 #hollysh { position: absolute; left: 173px; top: 1031px; width: 120px; height: 26px; border-radius: 50%; display: none;
   background: radial-gradient(ellipse at center, rgba(10,8,30,0.55) 0%, rgba(10,8,30,0.25) 45%, rgba(10,8,30,0) 70%); }
 
-/* ---------- first-run setup (setup.js) ---------- */
-#setup { display: none; position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; z-index: 2000;
-  background: radial-gradient(ellipse at 50% 40%, rgba(24,32,66,0.98) 0, rgba(5,8,20,1) 70%); font-family: sans-serif; color: #f6ecd6; }
-#setup .suBox { position: absolute; left: 260px; top: 110px; width: 1400px; height: 860px; box-sizing: border-box; padding: 56px 72px;
-  background: linear-gradient(160deg, rgba(255,255,255,0.13), rgba(255,255,255,0.04)); border: 2px solid rgba(255,233,190,0.35); border-radius: 36px;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), 0 30px 90px rgba(0,0,0,0.55); }
-#setup .suStep { font-size: 22px; letter-spacing: 4px; text-transform: uppercase; color: #e6c27a; height: 28px; }
-#setup h1 { margin: 10px 0 8px; font: normal 64px Georgia, serif; color: #fff6e2; }
-#setup .suSub { margin: 0 0 34px; font-size: 26px; color: rgba(246,236,214,0.78); max-width: 1180px; }
-#setup .suHint { position: absolute; left: 72px; bottom: 36px; margin: 0; font-size: 20px; color: rgba(246,236,214,0.55); }
-#setup .suBtn { display: inline-block; margin-top: 26px; padding: 18px 44px; font-size: 30px; border-radius: 40px; background: rgba(255,255,255,0.1);
-  border: 2px solid rgba(255,233,190,0.4); }
-#setup .suBtn.small { margin: 0 0 0 16px; padding: 14px 30px; font-size: 26px; }
-#setup .suSearch { margin-bottom: 26px; }
-#setup input { font-size: 30px; padding: 14px 24px; width: 760px; border-radius: 18px; border: 2px solid rgba(255,233,190,0.4);
-  background: rgba(0,0,0,0.35); color: #fff; outline: none; }
-#setup .suGrid { width: 1260px; }
-#setup .suCity { display: inline-block; vertical-align: top; width: 285px; height: 92px; margin: 0 14px 14px 0; box-sizing: border-box; padding: 14px 20px;
-  border-radius: 20px; background: rgba(255,255,255,0.07); border: 2px solid rgba(255,255,255,0.12); }
-#setup .suCity b { display: block; font-size: 28px; font-weight: normal; color: #fff6e2; white-space: nowrap; overflow: hidden; }
-#setup .suCity span { display: block; font-size: 18px; color: rgba(246,236,214,0.6); white-space: nowrap; overflow: hidden; }
-#setup .suLbl { display: block; margin: 18px 0 8px; font-size: 22px; letter-spacing: 3px; text-transform: uppercase; color: #e6c27a; }
-#setup .suIn { width: 560px; }
-#setup .suRow { width: 640px; padding: 18px 26px; margin-bottom: 14px; font-size: 30px; border-radius: 20px; background: rgba(255,255,255,0.07);
-  border: 2px solid rgba(255,255,255,0.12); }
-#setup .suRow b { float: right; font-weight: normal; color: #ffd98a; }
-#setup .suLink { display: inline-block; margin-top: 8px; padding: 10px 18px; font-size: 22px; border-radius: 14px; color: #ffd98a; border: 2px solid transparent; }
-#setup .suNote { font-size: 24px; color: #ffb08a; }
-#setup .on { border-color: #ffd36b !important; background: rgba(255,211,107,0.18) !important; box-shadow: 0 0 30px rgba(255,200,100,0.35); }
+/* ---------- first-run setup (setup.js): Carols-style glass card over a baked, blurred village (tools/setup_bake.sh) ---------- */
+#setup { display: none; position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; z-index: 2000; overflow: hidden;
+  background: #0b1030 url(assets/setup_bg.jpg) 0 0 / 1920px 1080px no-repeat; font-family: 'InterV', sans-serif; color: #fff; -webkit-font-smoothing: antialiased; }
+#setup .tn { font-feature-settings: 'tnum' 1, 'cv11' 1; }
+#setup .suSnow { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+#setup .suFlk { position: absolute; top: -60px; display: block; background-size: 100% 100%; animation: suFall 18s linear infinite; }
+@keyframes suFall { 0% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(40px, 600px, 0); } 100% { transform: translate3d(-10px, 1200px, 0); } }
+#setup .suBrand { position: absolute; left: 0; top: 58px; width: 1920px; text-align: center; font: 36px Georgia, serif; color: #fff6e2; text-shadow: 0 2px 18px rgba(0,0,30,0.7); }
+#setup .suBrand span { display: block; margin-top: 4px; font: 600 16px 'InterV', sans-serif; letter-spacing: 5px; text-transform: uppercase; color: #ffd98a; }
+#setup .suCard { position: absolute; left: 380px; top: 150px; width: 1160px; height: 780px; box-sizing: border-box; padding: 48px 64px 0;
+  border-radius: 48px; background: url(assets/setup_card.png) 0 0 / 1160px 780px; box-shadow: 0 34px 80px rgba(0,0,30,0.5); }
+#setup .suProg { height: 30px; line-height: 30px; white-space: nowrap; }
+#setup .suProg i { display: inline-block; width: 64px; height: 8px; margin-right: 10px; vertical-align: middle; border-radius: 4px; background: rgba(255,255,255,0.24); }
+#setup .suProg i.done { background: #ffd36b; } #setup .suProg i.now { background: #fff; box-shadow: 0 0 12px rgba(255,255,255,0.6); }
+#setup .suStepTx { margin-left: 10px; vertical-align: middle; font-size: 20px; font-weight: 650; letter-spacing: 1.2px; text-transform: uppercase; color: rgba(255,255,255,0.72); }
+#setup h1 { margin: 20px 0 6px; font-size: 54px; font-weight: 700; letter-spacing: -1.2px; line-height: 1.1; color: #fff; }
+#setup .suSub { margin: 0; font-size: 26px; font-weight: 500; line-height: 1.35; color: rgba(255,255,255,0.74); }
+#setup .suBody { margin-top: 30px; }
+#setup .suFoot { position: absolute; left: 64px; bottom: 30px; margin: 0; font-size: 20px; font-weight: 500; color: rgba(255,255,255,0.6); }
+/* every focusable item: a Carols song row (soft glass), focus = brighter glass + a gold ring you can see from the sofa */
+#setup [data-k] { position: relative; box-sizing: border-box; border-radius: 22px; background: rgba(255,255,255,0.08);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.18); transition: background-color 0.18s, box-shadow 0.18s; }
+#setup [data-k].on { background: rgba(255,255,255,0.22);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.5), 0 0 0 4px #ffd36b, 0 12px 30px rgba(0,0,30,0.4); }
+#setup input { font-family: 'InterV', sans-serif; color: #fff; background: transparent; border: 0; outline: none; }
+/* welcome */
+#setup .st-welcome { text-align: center; padding-top: 70px; }
+#setup .st-welcome h1 { font-size: 64px; margin-top: 26px; }
+#setup .suPals { height: 190px; margin-top: 18px; }
+#setup .suPal { display: inline-block; width: 190px; vertical-align: top; }
+#setup .suPal .disc { width: 132px; height: 132px; margin: 0 auto; border-radius: 66px; overflow: hidden; }
+#setup .suPal .disc i { display: block; width: 132px; height: 132px; background-size: 118% 118%; background-position: 50% 30%; }
+#setup .suPal span { display: block; margin-top: 12px; font-size: 24px; font-weight: 650; }
+#setup .suBtn { display: inline-block; min-width: 380px; height: 84px; line-height: 84px; padding: 0 48px; border-radius: 42px; text-align: center;
+  font-size: 30px; font-weight: 700; color: #fff; }
+#setup .suBtn.on { background: #ffd36b; color: #2a1a00; box-shadow: 0 0 0 4px rgba(255,236,190,0.9), 0 14px 34px rgba(0,0,30,0.45), 0 0 40px rgba(255,211,107,0.45); }
+#setup .st-welcome .suBtn { margin-top: 34px; }
+/* city */
+#setup .suSearch { width: 1032px; height: 72px; margin-bottom: 18px; }
+#setup .suSearch .mag { position: absolute; left: 26px; top: 22px; width: 18px; height: 18px; border: 3px solid rgba(255,255,255,0.75); border-radius: 50%; }
+#setup .suSearch .mag:after { content: ''; position: absolute; left: 17px; top: 18px; width: 10px; height: 3px; background: rgba(255,255,255,0.75); transform: rotate(45deg); }
+#setup .suSearch input { position: absolute; left: 70px; top: 0; width: 930px; height: 72px; font-size: 27px; font-weight: 500; }
+#setup .suSearch input::-webkit-input-placeholder { color: rgba(255,255,255,0.55); }
+#setup .suGrid { width: 1040px; height: 384px; }
+#setup .suCity { display: inline-block; vertical-align: top; width: 249px; height: 84px; margin: 0 12px 12px 0; padding: 14px 0 0 82px; }
+#setup .suCity:nth-child(4n) { margin-right: 0; }
+#setup .suCity .cc { position: absolute; left: 16px; top: 16px; width: 52px; height: 52px; line-height: 52px; border-radius: 14px; text-align: center;
+  font-size: 18px; font-weight: 750; font-style: normal; letter-spacing: 0.5px; background: rgba(255,255,255,0.16); box-shadow: inset 0 1px 0 rgba(255,255,255,0.35); }
+#setup .suCity b { display: block; font-size: 25px; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 10px; }
+#setup .suCity span { display: block; margin-top: 2px; font-size: 17px; font-weight: 500; color: rgba(255,255,255,0.62); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 10px; }
+#setup .suCity em { font-style: normal; color: #ffd98a; font-weight: 650; }
+#setup .suLink { display: inline-block; margin-top: 2px; padding: 14px 26px; font-size: 22px; font-weight: 650; color: #ffd98a; }
+#setup .suNote { margin: 0 0 14px; font-size: 24px; color: #ffc29a; }
+#setup .suWarn { color: #ffc29a; font-weight: 600; }
+#exitAsk.overSetup { z-index: 2100; }   /* the exit popup over first-run setup */
+/* pets */
+#setup .suPet { width: 760px; height: 116px; margin-bottom: 16px; }
+#setup .suPet .art { position: absolute; left: 16px; top: 14px; width: 88px; height: 88px; border-radius: 44px; background-size: 118% 118%; background-position: 50% 30%;
+  box-shadow: inset 0 0 0 2px rgba(255,255,255,0.3), 0 4px 12px rgba(0,0,0,0.35); }
+#setup .suPet .lb { position: absolute; left: 128px; top: 20px; font-size: 18px; font-weight: 650; letter-spacing: 1.4px; text-transform: uppercase; color: rgba(255,255,255,0.62); }
+#setup .suPet input { position: absolute; left: 126px; top: 46px; width: 400px; height: 50px; font-size: 36px; font-weight: 650; }
+#setup .suPet .pen { position: absolute; right: 26px; top: 44px; font-size: 20px; font-weight: 600; font-style: normal; color: rgba(255,255,255,0.0); }
+#setup .suPet.on .pen:after { content: 'OK to type'; color: #ffd98a; }
+#setup .st-pets .suBtn { margin-top: 16px; }
+/* °C/°F and clock: two big choice tiles */
+#setup .suPair { margin-top: 10px; white-space: nowrap; }
+#setup .suChoice { display: inline-block; vertical-align: top; width: 504px; height: 380px; margin-right: 24px; padding: 54px 0 0 44px; white-space: normal; }
+#setup .suChoice:last-child { margin-right: 0; }
+#setup .suChoice .big { font-size: 140px; font-weight: 250; letter-spacing: -5px; line-height: 1; }
+#setup .suChoice .big small { margin-left: 10px; font-size: 44px; font-weight: 400; letter-spacing: 0; }
+#setup .suChoice .tt { margin-top: 44px; font-size: 34px; font-weight: 700; }
+#setup .suChoice .ss { margin-top: 4px; font-size: 22px; font-weight: 500; color: rgba(255,255,255,0.62); }
+#setup .suChoice .tick { position: absolute; right: 30px; top: 30px; width: 40px; height: 40px; border-radius: 20px; border: 3px solid rgba(255,255,255,0.35); box-sizing: border-box; }
+#setup .suChoice.sel .tick { border: 0; background: #ffd36b; }
+#setup .suChoice.sel .tick:after { content: ''; position: absolute; left: 14px; top: 7px; width: 9px; height: 18px; border: solid #2a1a00; border-width: 0 4px 4px 0; transform: rotate(45deg); }
+/* the remote hint: always on screen, under the card */
+#setup .suHint { position: absolute; left: 0; top: 962px; width: 1920px; text-align: center; }
+#setup .suHint span { display: inline-block; margin: 0 8px; padding: 10px 26px 10px 12px; border-radius: 32px; background: rgba(8,12,40,0.5);
+  font-size: 23px; font-weight: 600; color: rgba(255,255,255,0.9); }
+#setup .suHint .key { display: inline-block; min-width: 46px; height: 40px; line-height: 40px; padding: 0 12px; margin-right: 12px; box-sizing: border-box; border-radius: 20px;
+  background: rgba(255,255,255,0.2); box-shadow: inset 0 1px 0 rgba(255,255,255,0.4); font-size: 19px; font-weight: 750; text-align: center; }
+#setup .suHint .key.ok { background: #ffd36b; color: #2a1a00; }
+#setup .suHint .key.arrows { font-size: 13px; letter-spacing: 2px; }
 
 /* side streets 3/4: a still picture with one sprite per installed app (sprites are drawn 1:1, never scaled) */
 #sideSt { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; display: none; background: #05080f; }

@@ -8,15 +8,15 @@
 
   /* ---------- background video: only ONE <video> may play at a time on this TV ---------- */
   var HASH = {}; location.hash.replace(/^#/, '').split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) HASH[p[0]] = p[1] || ''; });
-  /* four sides of Main Street: 1 and 2 are the baked video; 3 (Hollywood Lane) and 4 (High Street) are still pictures with a shop per installed app */
+  /* four sides of Main Street, all baked into ONE video (snow, twinkle and villagers composited over each street's still) */
   var STREETS = [null, window.STREET1, window.STREET2, window.STREET3, window.STREET4], SHELVES = [null, window.SHELF, window.SHELF2, window.SHELF3, window.SHELF4];
   var VIEW = +HASH.view >= 2 && +HASH.view <= 4 && STREETS[+HASH.view] && SHELVES[+HASH.view] ? +HASH.view : 1;
-  function vid() { return VIEW < 3; }                                       // the video only runs for the two baked sides
+  function vid() { return true; }                                           // every side is in the baked video now (kept as a switch: false = still picture)
   var VIDEOS = { homeImage: null, homeFallbackImage: 'assets/street' + VIEW + '.jpg', home: 'assets/street.mp4', arrival: 'assets/scene-arrival.mp4' };
   var bg = $('bg'), mode = 'home', onSceneEnd = null;
-  /* both sides of Main Street live in ONE 72 s video (view 1 = 0-36 s, view 2 = 36-72 s): changing street is a seek, not a reload */
-  var SEG = 36, BLOCK = 36.5;            // each half = 36 s loop + a 0.5 s copy of its first frames (so a late loop check is invisible)
-  function segStart() { return (Math.min(VIEW, 2) - 1) * BLOCK; }
+  /* all four sides live in ONE 146 s video (view v = (v-1) x 36.5 s onwards): changing street is a seek, not a reload */
+  var SEG = 36, BLOCK = 36.5;            // each side = 36 s loop + a 0.5 s copy of its first frames (so a late loop check is invisible)
+  function segStart() { return (VIEW - 1) * BLOCK; }
   function playHome() {
     mode = 'home';
     if (VIDEOS.homeImage) { bg.pause(); bg.removeAttribute('src'); bg.style.display = 'none'; document.body.style.background = '#05080f url(' + VIDEOS.homeImage + ') center/cover no-repeat'; return; }
@@ -94,7 +94,7 @@
   }
   /* side streets: the empty street still, with one sprite per installed app (rendered from the same camera, so it sits in the picture) */
   function paintSide() {                  // side streets are still pictures with every shop baked in
-    var on = VIEW >= 3; $('sideSt').style.display = on ? 'block' : 'none'; if (on) $('sideBg').src = 'assets/street' + VIEW + '.jpg';
+    var on = VIEW >= 3 && !vid(); $('sideSt').style.display = on ? 'block' : 'none'; if (on) $('sideBg').src = 'assets/street' + VIEW + '.jpg';
   }
   function viewHas(v) { return !!(STREETS[v] && SHELVES[v]); }
   function nextView(d) { for (var v = VIEW + d; v >= 1 && v <= 4; v += d) if (viewHas(v)) return v; return 0; }
@@ -730,7 +730,7 @@
     var cv = $('tkBig'), cl = $('tkClose'), pu = $('tkPunch'), ch = $('tkChad'), h = TK.holes[n1 - 1], BX = 400, BY = 270;
     var px = BX + h[0] - TK.die[0], py = BY + h[1] - TK.die[1], letter = TK.days.indexOf(n1);
     var finish = function () {
-      cl.className = ''; cl.style.opacity = 0; tkSet(n1); tkBoard();
+      cl.className = ''; cl.style.opacity = 0; if (!document.hidden) tkSet(n1); tkBoard();   // not seen (app sent to the background mid-punch): it plays again next launch
       setTimeout(function () { cl.style.display = 'none'; mode = 'home'; tkBusy = false; hollyRun('assets/holly-ticket.png', 27, 47, false, null, hollyIdle); LOG('ticket: done'); }, 460);   // Holly lowers the ticket and goes back to her idle
     };
     var closeUp = function () {
@@ -781,16 +781,18 @@
   function hollyLoad(src, cb) { var im = new Image(); im.onload = function () { if (im.decode) im.decode().then(cb, cb); else cb(); }; im.onerror = function () { LOG('holly sheet missing ' + src); }; im.src = src; HOLLY[src] = im; }
   hollyShow(); setTimeout(function () { hollyLoad('assets/holly-idle.png', function () { HOLLY.idleOk = true; hollyShow(); }); }, HASH.from ? 4000 : 22000);   // a still of her at once, the breathing loop after start-up
   function fpsNow() { return FPS || 60; }   // the main loop's running frame rate
-  var tkCalm = 0;
+  var tkCalm = 0, TK_TRIES = 240;                 // 1.5 s apart: keeps looking for a quiet moment for 6 min
   function tkWatch(tries) {                       // once a day, when the street is calm and Aeris is at his stand
     if (!tkSeason() || tkGet() >= tkToday() || tries <= 0) return;
-    if (mode === 'home' && VIEW === 1 && !panelOpen && !music && Date.now() - HOLLY.lastKey > 5000 && !window.onVillage && (tkCalm = fpsNow() > 45 ? tkCalm + 1 : 0) >= 2) { tkMoment(); return; }   // after the street's own start-up moves
+    // the TV's frame rate swings 7-54 fps even on a quiet street, so "calm" is two readings over 30 in a row, and after ~20 s of trying it no longer waits for one
+    tkCalm = fpsNow() > 30 ? tkCalm + 1 : 0;
+    if (mode === 'home' && VIEW === 1 && !panelOpen && !music && Date.now() - HOLLY.lastKey > 5000 && !window.onVillage && !document.hidden && (tkCalm >= 2 || tries <= TK_TRIES - 14)) { tkMoment(); return; }   // after the street's own start-up moves
     setTimeout(function () { tkWatch(tries - 1); }, 1500);
   }
   if (HASH.tk === 'reset') tkSet(Math.max(0, tkToday() - 1));
   $('tkStand').style.display = VIEW === 1 && tkSeason() ? 'block' : 'none'; setTimeout(function () { tkBoard(true); }, HASH.from ? 6000 : 22000);   // the stand at once, the ticket images after start-up
   if (window.TK_TEST) tkSet(Math.max(0, tkToday() - 1));                // development: replay today's punch on every launch
-  setTimeout(function () { afterSplash(function () { setTimeout(function () { tkWatch(120); }, HASH.from ? 8000 : 24000); }); }, 0);   // once the street has settled (the TV is busy for ~20 s after launch)
+  setTimeout(function () { afterSplash(function () { setTimeout(function () { tkWatch(TK_TRIES); }, HASH.from ? 8000 : 24000); }); }, 0);   // once the street has settled (the TV is busy for ~20 s after launch)
 
   /* ---------- Santa's rooftop journey: about every 4-5 minutes, slow and cinematic, behind the app houses ---------- */
   var SANTA_ROOFS = { 1: [[672, 458], [1272, 500]], 2: [[672, 456], [1472, 472]] };   // visible back-row rooftops, clear of the widgets

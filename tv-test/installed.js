@@ -15,17 +15,16 @@
     appletv:       { names: ['appletv'],                                 ids: ['com.samsung.tv.aria-video', '3201807016597'] },
     spotify:       { names: ['spotify'],                                 ids: ['rJeHak5zRg.Spotify', '3201606009684'] },
     applemusic:    { names: ['applemusic'],                              ids: ['org.tizen.apple.apple-music', '3201908019041'] },
-    /* new US / UK shops: store ids below are UNVERIFIED (from public listings, not read from a TV) - names do the real work */
-    disneyplus:    { names: ['disney+', 'disneyplus'],                   ids: ['3201901017640'] },
-    hbomax:        { names: ['hbomax', 'max'],                           ids: ['3201601007230'] },
-    hulu:          { names: ['hulu'],                                    ids: ['3201601007625'] },
-    peacock:       { names: ['peacock', 'peacocktv'],                    ids: ['3202006020991'] },
-    paramountplus: { names: ['paramount+', 'paramountplus'],             ids: ['3201710014874'] },
-    tubi:          { names: ['tubi', 'tubitv', 'tubifreemoviestv'],      ids: ['3201504001965'] },
-    plutotv:       { names: ['plutotv'],                                 ids: ['3201808016802'] },
-    bbciplayer:    { names: ['bbciplayer'],                              ids: ['3201602007865'] },
-    itvx:          { names: ['itvx', 'itvhub'],                          ids: [] },
-    channel4:      { names: ['channel4', 'all4'],                        ids: [] }
+    /* streets 3-4: getAppsInfo lists Tizen package ids only (never the 3201... store numbers), so the package id or the name must match.
+       Package ids from public lists, not read from a TV that has them (see apps.js). */
+    disneyplus:    { names: ['disney+', 'disneyplus'],                   ids: ['MCmYXNxgcu.DisneyPlus', '3202204027038', '3202009021709', '3201901017640'] },
+    hbomax:        { names: ['hbomax', 'max'],                           ids: ['cj37Ni3qXM.HBONow', '3202301029760', '3201601007230'] },
+    hulu:          { names: ['hulu'],                                    ids: ['LBUAQX1exg.Hulu', '3201601007625'] },
+    peacock:       { names: ['peacock', 'peacocktv'],                    ids: ['gzcc4LRFBF.Peacock', '3202006020991'] },
+    paramountplus: { names: ['paramount+', 'paramountplus'],             ids: ['rJyOSqC6Up.CBSAllAccess', '3202110025305', '3201710014981'] },
+    tubi:          { names: ['tubi', 'tubitv', 'tubifreemoviestv'],      ids: ['3KA0pm7a7V.TubiTV', '3201504001965'] },
+    plutotv:       { names: ['plutotv'],                                 ids: ['X1pKpFCiUu.PlutoTV', '3201808016802'] },
+    bbciplayer:    { names: ['bbciplayer'],                              ids: ['DqEoaplKlw.bbchybrid', '3201601007670'] }
   };
   var ALIAS = { prime: 'primevideo', hotstar: 'jiohotstar' };          // FILM_APPS keys in apps.js
   function norm(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9+]/g, ''); }

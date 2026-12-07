@@ -16,20 +16,20 @@ window.SHELF2 = [                      /* Main Street, the other side of the pla
   { key: 'about',      name: 'About',       internal: 'about' }
 ];
 /* Side streets 3 and 4 (still pictures): each shop appears only on TVs that have its app (installed.js); a view with none is skipped.
-   Store ids are unverified fallbacks: installed.js finds the real id on the TV (by id or by app name) and launch() tries that first. */
+   ids = Tizen package id (what getAppsInfo reports and launch() needs) first, then Samsung store numbers (newest first) as fallbacks.
+   Sources: public community lists (arlogilbert/tizen-app-id, homebridge-samsung-tizen, a QE49Q85T applist), checked 7 Dec 2026; none installed on the
+   test TV (India), so not launch-tested. installed.js also matches by app name, which catches a TV whose package id differs. */
 window.SHELF3 = [                      /* Hollywood Lane, left to right (keys match tools/blender/ginger_shops_more.py) */
-  { key: 'hulu',          name: 'Hulu',        ids: ['3201601007625'] },
-  { key: 'hbomax',        name: 'HBO Max',     ids: ['3201601007230'] },
-  { key: 'disneyplus',    name: 'Disney+',     ids: ['3201901017640'] },
-  { key: 'paramountplus', name: 'Paramount+',  ids: ['3201710014874'] },
-  { key: 'peacock',       name: 'Peacock',     ids: ['3202006020991'] }
+  { key: 'hulu',          name: 'Hulu',        ids: ['LBUAQX1exg.Hulu', '3201601007625'] },
+  { key: 'hbomax',        name: 'HBO Max',     ids: ['cj37Ni3qXM.HBONow', '3202301029760', '3201601007230'] },
+  { key: 'disneyplus',    name: 'Disney+',     ids: ['MCmYXNxgcu.DisneyPlus', '3202204027038', '3202009021709', '3201901017640'] },
+  { key: 'paramountplus', name: 'Paramount+',  ids: ['rJyOSqC6Up.CBSAllAccess', '3202110025305', '3201710014981'] },
+  { key: 'peacock',       name: 'Peacock',     ids: ['gzcc4LRFBF.Peacock', '3202006020991'] }
 ];
 window.SHELF4 = [                      /* High Street, left to right */
-  { key: 'tubi',          name: 'Tubi',        ids: ['3201504001965'] },
-  { key: 'itvx',          name: 'ITVX',        ids: [] },
-  { key: 'bbciplayer',    name: 'BBC iPlayer', ids: ['3201602007865'] },
-  { key: 'channel4',      name: 'Channel 4',   ids: [] },
-  { key: 'plutotv',       name: 'Pluto TV',    ids: ['3201808016802'] }
+  { key: 'tubi',          name: 'Tubi',        ids: ['3KA0pm7a7V.TubiTV', '3201504001965'] },
+  { key: 'bbciplayer',    name: 'BBC iPlayer', ids: ['DqEoaplKlw.bbchybrid', '3201601007670'] },
+  { key: 'plutotv',       name: 'Pluto TV',    ids: ['X1pKpFCiUu.PlutoTV', '3201808016802'] }
 ];
 window.MORE = [                       /* further down the street (view 2 arrives in R3); for now a list */
   { name: 'Apple TV',    ids: ['com.samsung.tv.aria-video'], watch: '3201807016597' },

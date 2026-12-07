@@ -25,8 +25,8 @@ slide('Christmas Village: North Pole Express: App UI Description', [
     'Remote keys: ← → move between shops · ↑ on the cinema opens the Picture House · OK open/select · Back close, previous step, or exit confirmation on the home screen · Red: Aeris throws a snowball.',
     'Other keys (numbers, media keys, other colour keys) are not used.'])
 slide('1 · First-run setup (first launch only)', [
-    'Welcome → Step 1 "Where do you live?": 16 quick-pick cities or search by name (Open-Meteo geocoding).',
-    'Step 2: keep or rename the cat (Yuki) and dog (Pearl).', 'Step 3: °C/°F and a 12- or 24-hour clock.',
+    'Welcome → 4 short steps with a progress bar. "Where do you live?": 16 quick-pick cities or search by name (Open-Meteo geocoding).',
+    'Then keep or rename the cat (Yuki) and dog (Pearl).', 'Then °C/°F and a 12- or 24-hour clock.',
     'Keys: arrows move, OK selects, Back goes to the previous step (on Welcome: exit).',
     'Saved on the TV only. Can be rerun from About → OK.'], 'screenshot-4.jpg')
 slide('2 · Main Street (home screen)', [

@@ -44,9 +44,20 @@ STAND = [('grandpa', 'sing', 0, ADULT, 300, False, 0), ('singer', 'sing', 0, ADU
          ('granny', 'sing', 0, GRANNY, 480, False, 24), ('postman', 'sing', 0, ADULT, 570, True, 36)]
 STAND2 = [('baker', 'idle', 'bakery', ADULT, None, False, 0),                                                # the baker behind his counter
           ('kid', 'snowball', 1, CHILD, 1290, False, 0), ('kid', 'snowball', 1, CHILD, 1640, True, 22)]       # snowball fight
+CAST3 = [           # view 3 (side street): same villagers, their own routines; one walker per lane at a time (nobody walks through anybody)
+    ('singer',  1, ADULT,  1,  3.0, 0.0, 0.0),
+    ('granny',  2, GRANNY, -1,  5.0, 4.0, 0.62),
+]
+CAST4 = [            # view 4 (side street)
+    ('postman', 2, ADULT, -1,  4.0, 4.0, 0.45),
+    ('grandpa', 1, ADULT,  1, 18.0, 0.0, 0.0),
+]
+STAND3 = [('grandpa', 'idle', 0, ADULT, 700, False, 0), ('postman', 'idle', 0, ADULT, 800, True, 20)]          # two neighbours chatting by the tree (lane 0: no walkers there)
+STAND4 = [('singer', 'sing', 0, ADULT, 1150, False, 6), ('granny', 'sing', 0, GRANNY, 1240, True, 30)]          # carol duet by the tree
 DOG_H = 0.62           # the dog's sprite height (ears up) in scene units; gallops ~3.4 m/s
 if os.path.isdir(os.path.join(VIL, 'dog', 'run')) and len(os.listdir(os.path.join(VIL, 'dog', 'run'))) >= 16:
-    CAST.append(('dog', 1, DOG_H, 1, 16.0, 0.0, 0.0)); CAST2.append(('dog', 2, DOG_H, -1, 4.0, 0.0, 0.0))   # bounds across the plaza now and then
+    CAST.append(('dog', 1, DOG_H, 1, 16.0, 0.0, 0.0)); CAST2.append(('dog', 2, DOG_H, -1, 4.0, 0.0, 0.0))
+    CAST3.append(('dog', 1, DOG_H, -1, 25.0, 0.0, 0.0)); CAST4.append(('dog', 1, DOG_H, -1, 7.0, 0.0, 0.0))   # bounds across the plaza now and then
 STRIDE = 0.45          # body-heights travelled per second by the walk cycle (28 frames, two steps): matches the feet
 
 
@@ -189,8 +200,8 @@ def main():
         n += 1
     add_snow(snow[0]); add_snow(snow[1])
     sh_png = shadow_png()
-    stands = STAND if VIEW == 1 else STAND2
-    order = [('s', st) for st in stands if st[2] == 'bakery'] + sorted([('w', c) for c in (CAST if VIEW == 1 else CAST2)] + [('s', st) for st in stands if st[2] != 'bakery'], key=lambda it: it[1][1] if it[0] == 'w' else it[1][2])
+    stands = {1: STAND, 2: STAND2, 3: STAND3, 4: STAND4}[VIEW]
+    order = [('s', st) for st in stands if st[2] == 'bakery'] + sorted([('w', c) for c in {1: CAST, 2: CAST2, 3: CAST3, 4: CAST4}[VIEW]] + [('s', st) for st in stands if st[2] != 'bakery'], key=lambda it: it[1][1] if it[0] == 'w' else it[1][2])
     for typ, item in order:
       if typ == 's':                                       # a character standing in place, looping its anim
         name, kind, lane, hw, cx, flip, off = item

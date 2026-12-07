@@ -19,7 +19,8 @@ import numpy as np
 
 V, NAME = sys.argv[1], sys.argv[2]; X, Y, W, H, R = map(int, sys.argv[3:8])
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SRC = os.path.join(ROOT, 'design/look/v%s/village_still.png' % V); OUT = os.path.join(ROOT, 'tv-test/assets/glass_v%s_%s.png' % (V, NAME))
+SRC = os.environ.get('SRC') or os.path.join(ROOT, 'design/look/v%s/village_still.png' % V)
+OUT = os.environ.get('OUT') or os.path.join(ROOT, 'tv-test/assets/glass_v%s_%s.png' % (V, NAME))
 M = 48; CW, CH = W + 2 * M, H + 2 * M
 
 
@@ -73,7 +74,7 @@ glass = glass + (spec + inner)[..., None] * np.array([1.0, 0.97, 0.93], np.float
 out = srgb(np.clip(glass, 0, 1))
 if not PURE: out = out + (np.random.default_rng(7).normal(0, 0.011, (H, W, 1)))   # 4  acrylic grain
 # ---- 9  ice: feathery frost crystals growing in from the rim, thicker in the corners ----
-fr = subprocess.run(['ffmpeg', '-v', 'error', '-i', os.path.join(ROOT, 'design/icon/frost.png'), '-vf', 'crop=%d:%d:%d:%d,format=gray' % (W, H, (int(X) * 3) % 300, (int(Y) * 7) % 300), '-f', 'rawvideo', '-'], capture_output=True, check=True).stdout
+fr = subprocess.run(['ffmpeg', '-v', 'error', '-i', os.path.join(ROOT, 'design/icon/frost.png'), '-vf', 'scale=w=max(iw\\,%d):h=max(ih\\,%d),crop=%d:%d:%d:%d,format=gray' % (W + 300, H + 300, W, H, (int(X) * 3) % 300, (int(Y) * 7) % 300), '-f', 'rawvideo', '-'], capture_output=True, check=True).stdout
 fr = np.frombuffer(fr, np.uint8).reshape(H, W).astype(np.float32) / 255.0
 corner = np.exp(-np.minimum(np.hypot(xx, yy), np.hypot(W - xx, H - yy)) / 30.0)          # top-left and bottom-right corners
 reach = np.exp(-np.maximum(d, 0) / 4.5) * 0.5 + corner * 0.85

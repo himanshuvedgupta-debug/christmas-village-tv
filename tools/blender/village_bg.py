@@ -277,7 +277,7 @@ if VIEW:
     G.STREET = True
     if VIEW >= 3: import ginger_shops_more                    # views 3/4: the extra app shops (shown per TV as sprites over an empty-plot still)
     shops = [['nativity', 'netflix', 'primevideo', 'youtube', 'jiohotstar'], ['appletv', 'spotify', 'applemusic', 'carols', 'about'],
-             ['hulu', 'hbomax', 'disneyplus', 'paramountplus', 'peacock'], ['tubi', 'itvx', 'bbciplayer', 'channel4', 'plutotv']][VIEW - 1]
+             ['hulu', 'hbomax', 'disneyplus', 'paramountplus', 'peacock'], ['tubi', 'cottage_a', 'bbciplayer', 'cottage_b', 'plutotv']][VIEW - 1]   # (ITVX and Channel 4 left the street: plain cottages fill their plots)
     # a gentle plaza arc around the tree: outer shops come forward and turn in, breathing room between every house
     order = [shops[2], shops[1], shops[0], shops[3], shops[4]] if VIEW == 1 else ([shops[0], shops[1], shops[3], shops[2], shops[4]] if VIEW == 2 else list(shops))
     SKIP = [k for k in os.environ.get('SHOP_SKIP', '').split(',') if k]   # shops rendered as an empty plot (for per-TV covers / sprites)
@@ -493,7 +493,8 @@ if VIEW:
     for gx, gy, h, sd in ((-7.0, 3.4, 2.6, 11), (7.0, 3.4, 2.8, 12), (-2.9, 6.2, 2.2, 13), (2.9, 6.2, 2.4, 14), (-13.0, 1.0, 3.2, 15), (13.0, 1.0, 3.0, 16)):
         G.fir_tree(Vector((gx, gy, 0.0)), height=h, seed=sd)                            # little firs in the gaps
         G.ball((gx, gy, 0.05), 1.0, G.snow_mat(), scale=(1.0, 0.8, 0.25), seg=18)
-    for lx, ly in ((-7.2, 1.0), (7.2, 1.0)):                 # street lamps between houses
+    LX = 6.5 if SV >= 3 else 7.2                             # side streets: lamps in the gap, clear of the big shop signs
+    for lx, ly in ((-LX, 1.0), (LX, 1.0)):                   # street lamps between houses
         G.cyl((lx, ly, 1.6), 0.06, 3.2, IRON, 14); G.box((lx, ly, 3.35), (0.32, 0.32, 0.4), G.warm_glass(8.0))
         G.frosting_cap(Vector((lx, ly, 3.58)), 0.2, 0.2, 0.09, drips=2)
         ld = bpy.data.lights.new('lamp', 'POINT'); ld.energy = 260; ld.color = (1.0, 0.6, 0.28)
@@ -557,7 +558,7 @@ tgt = bpy.data.objects.new('tgt', None); sc.collection.objects.link(tgt); tgt.lo
 tc = cam.constraints.new('TRACK_TO'); tc.target = tgt; tc.track_axis = 'TRACK_NEGATIVE_Z'; tc.up_axis = 'UP_Y'
 if VIEW:
     cam.location = (0.0, -12.5, 1.6); tgt.location = (0.0, 10.0, 4.7); cd.lens = 24   # eye level, standing back in the street like a villager
-    cd.dof.use_dof = True; cd.dof.focus_distance = 15.0; cd.dof.aperture_fstop = 1.0
+    cd.dof.use_dof = True; cd.dof.focus_distance = 15.0 if VIEW < 3 else 16.0; cd.dof.aperture_fstop = 1.0 if VIEW < 3 else 2.8   # side streets: shop signs pin-sharp
     from mathutils import noise as _nz
     NX, NY = 760, 220; X0, X1, Y0, Y1 = -32.0, 32.0, -14.0, 1.0; sv, sf = [], []              # soft, pillowy snow street right up to the lens
     for j in range(NY + 1):
@@ -716,6 +717,7 @@ if VIEW:                                                   # screen-space anchor
         v = world_to_camera_view(sc, cam, co); return [round(v.x * 1920, 1), round((1 - v.y) * 1080, 1)]
     out = {'shops': []}
     for key, root in zip(order, ROOTS):
+        if key.startswith('cottage'): continue               # houses, not shops: no focus target
         xs, ys = [], []
         for o in root.children_recursive:
             if o.type != 'MESH': continue
