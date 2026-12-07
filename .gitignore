@@ -40,3 +40,6 @@ design/**/*.png
 design/**/*.mp4
 design/**/*.wav
 assets-src/rigs/*.zip
+
+# Private seller details (phone, address, registration number)
+store/private.md
