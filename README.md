@@ -4,6 +4,10 @@ A cosy, living Christmas village for Samsung Smart TVs (Tizen). Snow falls over 
 
 This repository holds the full project: the TV app, the Blender scripts that render its art, the build and deploy tools, and the Samsung store files. It is shared so that anyone can learn how to build a TV app like this one and adapt it to their own theme.
 
+![The village, live](docs/media/village.gif)
+
+> **Open source (MIT), made to be forked.** Use it as a template for your own TV theme: a Halloween town, a lunar base, a seaside promenade. Start with [Make it your own theme](#make-it-your-own-theme). If it helps you, a ⭐ star or a fork helps others find it.
+
 ![Main Street](docs/screenshots/street-1.jpg)
 
 ---
@@ -221,6 +225,8 @@ The app is a general pattern: **a pre-rendered 3D scene where each building is a
 ---
 
 ## Licences and credits
+
+**Code and scripts**: [MIT](LICENSE), © 2026 Nervure Partners Private Limited. The third-party material below keeps its own licence.
 
 - **Snow character rig** by the Blender Studio / Blender Foundation, used under **CC-BY**. Pip and Holly are built on it.
 - **Textures** from **[Poly Haven](https://polyhaven.com)**, **CC0**.
