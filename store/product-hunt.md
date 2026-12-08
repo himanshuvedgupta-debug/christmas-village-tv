@@ -1,21 +1,23 @@
-# Product Hunt launch: Christmas Village: North Pole Express
+# Product Hunt launch: YuleOS (Christmas Village: North Pole Express)
 
 Posted by the maker from a personal Product Hunt account. Main link is the open-source GitHub repo (the Samsung store version is still in review).
 Media for the form is in `store/product-hunt/`.
 
-## Name (37 chars)
+## Name (6 chars)
 
 ```
-Christmas Village: North Pole Express
+YuleOS
 ```
 
-## Tagline (56 / 60)
+A playful brand for the open-source project (it is an app, not a real operating system). The Samsung store title stays *Christmas Village: North Pole Express* (it must match the package). GitHub search on 8 Dec 2026: no project with this name (only an unrelated `yuleOSH`). Search Product Hunt for "YuleOS" before submitting.
+
+## Tagline (45 / 60)
 
 ```
-Open-source Christmas TV app: fork it, theme it, ship it
+The festive operating system your TV deserves
 ```
 
-Alternative (57): `An open-source Christmas village you can fork for your TV`
+Alternatives: `No AI. Just snow on your TV, and the code to build yours` (56) · `An open-source, festive OS for your Smart TV home screen` (56)
 
 ## Links
 
@@ -23,15 +25,15 @@ Alternative (57): `An open-source Christmas village you can fork for your TV`
 - Additional: https://himanshuvedgupta-debug.github.io/christmas-village-privacy/ (privacy policy)
 - Add the Samsung TV store link when it goes live.
 
-## Description (238 / 260)
+## Description (241 / 260)
 
 ```
-I built a 3D Christmas village for Samsung TVs and open-sourced all of it (MIT): app, Blender scripts and build tools. Fork it to make your own TV app: a Halloween town, a hotel lobby screen, a branded shop window, or a new business idea.
+No AI. No agents. Just snow falling on your TV, and the code to build your own. YuleOS turns a Samsung TV into a living 3D Christmas village: carols, a countdown, live weather, a daily advent ticket. Open source (MIT): fork it for any theme.
 ```
 
 ## Topics (up to 3)
 
-Open Source · Developer Tools · Entertainment (or a holiday/Christmas topic if the form offers one)
+Open Source · Entertainment · Developer Tools
 
 ## Pricing
 
@@ -42,7 +44,7 @@ Free. Mark it as open source if the form asks.
 | Form field | File |
 |---|---|
 | Video (Product Hunt takes a YouTube or Loom link: upload this first) | `store/product-hunt/demo.mp4` (39 s: first-run setup, Main Street, end card; Jingle Bells, public domain). Re-record with `store/record.sh` |
-| Thumbnail (240×240, animated) | `store/product-hunt/thumbnail-240.gif` |
+| Thumbnail / icon (240×240) | `store/product-hunt/icon-3d-240.png` (glossy TV with a Christmas tree and a gold `</>` open-source coin; 512 px and `.svg` source alongside). Old animated `thumbnail-240.gif` kept as a spare |
 | Gallery 1: the village, live weather, countdown | `store/product-hunt/gallery-1.jpg` |
 | Gallery 2: the golden advent ticket | `store/product-hunt/gallery-2.jpg` |
 | Gallery 3: the carousel street | `store/product-hunt/gallery-3.jpg` |
@@ -55,7 +57,9 @@ Free. Mark it as open source if the form asks.
 ```
 Hi Product Hunt 👋
 
-Every December I wanted my TV to feel like a little Christmas village instead of a grid of app tiles. So I built one: a 3D North Pole village for Samsung TVs where snow falls, carols play, a split-flap board counts down to Christmas, and every shop on the street opens one of your TV apps.
+Today's board is full of AI agents, so here's something different: no AI, no agents, just snow falling on your TV, and the code to build your own. 🎄
+
+Every December I wanted my TV to feel like a little Christmas village instead of a grid of app tiles. So I built YuleOS: a 3D North Pole village for Samsung TVs where snow falls, carols play, a split-flap board counts down to Christmas, and every shop on the street opens one of your TV apps.
 
 A few things I loved making:
 🎟️ Holly the conductor punches a golden advent ticket each day, and the letters spell a word by Christmas Eve
@@ -77,5 +81,5 @@ Building for a TV taught me a lot (one media element, ES5 only, animate only opa
 
 The Samsung store version is in review now. Until then you can install it on your own Samsung TV in Developer Mode using the README.
 
-I'd love your feedback, and I'd love to see what you build with it. Merry Christmas from the North Pole! 🎄
+I'd love your feedback. And a question for you: which theme would you build first, Halloween, Diwali, a hotel lobby, or something else? Merry Christmas from the North Pole! 🎄
 ```

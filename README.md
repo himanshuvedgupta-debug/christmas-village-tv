@@ -1,4 +1,11 @@
-# Christmas Village: North Pole Express
+<p align="center"><img src="store/product-hunt/icon-3d-512.png" width="140" alt="YuleOS icon"></p>
+
+<h1 align="center">YuleOS</h1>
+
+<p align="center"><b>No AI. Just snow on your TV, and the code to build yours.</b><br>
+Open-source 3D Christmas village for Samsung TVs · MIT</p>
+
+*On the Samsung TV store (in review) the app is called **Christmas Village: North Pole Express**.*
 
 A cosy, living Christmas village for Samsung Smart TVs (Tizen). Snow falls over four lit-up streets where every shop is one of your streaming apps. Villagers wander about, an elf hands out an advent ticket each day, and a little cinema suggests a Christmas film for tonight. Point at a shop, press OK, and the app opens.
 
