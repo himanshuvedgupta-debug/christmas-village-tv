@@ -2,6 +2,8 @@
 
 <h1 align="center">YuleOS</h1>
 
+<p align="center"><i>Open-source TV home screen kit</i></p>
+
 <p align="center"><b>No AI. Just snow on your TV, and the code to build yours.</b><br>
 Open-source 3D Christmas village for Samsung TVs · MIT</p>
 

@@ -21,7 +21,7 @@ Alternatives: `No AI. Just snow on your TV, and the code to build yours` (56) ·
 
 ## Links
 
-- Main link: https://github.com/himanshuvedgupta-debug/christmas-village-tv
+- Main link: https://github.com/himanshuvedgupta-debug/yuleos
 - Additional: https://himanshuvedgupta-debug.github.io/christmas-village-privacy/ (privacy policy)
 - Add the Samsung TV store link when it goes live.
 
