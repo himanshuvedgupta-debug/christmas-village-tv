@@ -6,7 +6,7 @@
 
 <p align="center"><b>No AI. Just snow on your TV, and the code to build yours.</b><br>
 Open-source 3D Christmas village for Samsung TVs · MIT<br>
-Created by <a href="https://nervurepartners.com">Nervure Partners</a></p>
+Created by <a href="https://nervurepartners.com">Nervure Partners</a> · <a href="https://www.producthunt.com/products/yuleos-open-source-tv-home-screen-kit">On Product Hunt</a></p>
 
 *On the Samsung TV store (in review) the app is called **Christmas Village: North Pole Express**.*
 

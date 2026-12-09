@@ -21,6 +21,7 @@ Alternatives: `No AI. Just snow on your TV, and the code to build yours` (56) ·
 
 ## Links
 
+- Product Hunt page: https://www.producthunt.com/products/yuleos-open-source-tv-home-screen-kit
 - Main link: https://github.com/himanshuvedgupta-debug/yuleos
 - Additional: https://himanshuvedgupta-debug.github.io/christmas-village-privacy/ (privacy policy)
 - Add the Samsung TV store link when it goes live.
